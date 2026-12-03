@@ -2,6 +2,24 @@
   "name": "@monoform-ui/react",
   "version": "0.2.0-beta.0",
   "description": "Monochrome enterprise React components for data-rich and AI-native products.",
+  "keywords": [
+    "react",
+    "components",
+    "design-system",
+    "ai",
+    "saas",
+    "data-grid",
+    "typescript"
+  ],
+  "homepage": "https://sihongjun1986-oss.github.io/Monoform-UI/",
+  "bugs": {
+    "url": "https://github.com/sihongjun1986-oss/Monoform-UI/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sihongjun1986-oss/Monoform-UI.git",
+    "directory": "packages/react"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": [

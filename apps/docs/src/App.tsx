@@ -1413,7 +1413,6 @@ export function App() {
                 </CardContent>
               </Card>
             </Grid>
-
           </section>
 
           <section className="demo-section" id="typography">

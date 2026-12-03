@@ -4,6 +4,12 @@ Monochrome React components for data-rich enterprise workflows and AI-native pro
 
 Version `0.2.0-beta.0` exposes a Chinese-first component surface across themes, layout, actions, forms, overlays, navigation, feedback, data and AI. Stable, Beta and Experimental maturity is published through `@monoform-ui/react/catalog`.
 
+## Install
+
+```bash
+pnpm add @monoform-ui/react@beta react react-dom
+```
+
 ```tsx
 import { Button, Field, InputGroup, ThemeProvider, TreeSelect } from "@monoform-ui/react";
 import "@monoform-ui/react/styles.css";

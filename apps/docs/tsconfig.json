@@ -1,0 +1,16 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "@monoform-ui/react": ["../../packages/react/src/index.ts"],
+      "@monoform-ui/react/core": ["../../packages/react/src/core.ts"],
+      "@monoform-ui/react/ai": ["../../packages/react/src/ai.ts"],
+      "@monoform-ui/react/data": ["../../packages/react/src/data.ts"],
+      "@monoform-ui/react/effects": ["../../packages/react/src/effects.ts"],
+      "@monoform-ui/react/catalog": ["../../packages/react/src/catalog.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

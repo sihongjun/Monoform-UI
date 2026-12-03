@@ -1,0 +1,137 @@
+import type { ComponentDocContract } from "./schema";
+
+export const extraActionContracts: ComponentDocContract[] = [
+  {
+    name: "AvatarGroup",
+    level: "reference",
+    definition: "将多个身份头像压缩为一条可扫描的人员集合。",
+    useWhen: ["需要用有限空间展示参与者或负责人集合。"],
+    avoidWhen: ["每个身份都需要完整姓名和操作时。"],
+    alternatives: [{ component: "Avatar", when: "只需要展示单个身份。" }],
+    anatomy: [
+      { part: "头像栈", purpose: "排列多个 Avatar。" },
+      { part: "溢出计数", purpose: "表示未直接展示的身份数量。" },
+    ],
+    behavior: {
+      model: "根据 max 截断身份数量并显示剩余计数。",
+      states: ["fits", "overflow"],
+    },
+    interaction: {
+      keyboard: ["AvatarGroup 本身不可交互。"],
+      focus: "可点击详情应由 Link 或 Button 包裹。",
+    },
+    related: ["Avatar"],
+    keywords: ["avatar group", "people", "team", "头像组", "成员"],
+    exampleIds: ["avatar-group-default"],
+  },
+  {
+    name: "StatusDot",
+    level: "reference",
+    definition: "用小型颜色点表达在线、忙碌、离线、危险或中性状态。",
+    useWhen: ["已有可见状态文字或附近上下文能解释颜色。"],
+    avoidWhen: ["颜色是唯一状态信息时。"],
+    alternatives: [{ component: "Badge", when: "需要可读状态文本。" }],
+    anatomy: [{ part: "Status dot", purpose: "显示状态颜色和可选脉冲。" }],
+    behavior: {
+      model: "tone 和 pulse 控制视觉状态。",
+      states: ["online", "busy", "offline", "neutral", "danger"],
+    },
+    interaction: {
+      keyboard: ["StatusDot 不可交互。"],
+      focus: "不进入焦点顺序。",
+    },
+    related: ["Badge", "AIStatusPill"],
+    keywords: ["status", "dot", "online", "状态点", "在线"],
+    exampleIds: ["status-dot-tones"],
+  },
+  {
+    name: "CheckList",
+    level: "reference",
+    definition: "展示带完成标记的静态步骤或条件列表。",
+    useWhen: ["需要以紧凑方式展示已完成和未完成项。"],
+    avoidWhen: ["列表项需要编辑、排序或交互时。"],
+    alternatives: [{ component: "List", when: "需要更通用的列表内容。" }],
+    anatomy: [
+      { part: "完成标记", purpose: "表示项目状态。" },
+      { part: "文本", purpose: "说明步骤或条件。" },
+    ],
+    behavior: {
+      model: "由 items.complete 派生静态完成状态。",
+      states: ["complete", "incomplete"],
+    },
+    interaction: {
+      keyboard: ["CheckList 不新增键盘操作。"],
+      focus: "不进入焦点顺序。",
+    },
+    related: ["List", "Timeline", "Progress"],
+    keywords: ["checklist", "steps", "conditions", "清单", "步骤"],
+    exampleIds: ["check-list-default"],
+  },
+  {
+    name: "DescriptionList",
+    level: "reference",
+    definition: "以语义化键值对展示字段摘要和元数据。",
+    useWhen: ["需要并排或分组展示字段名称和值。"],
+    avoidWhen: ["数据需要排序、筛选或批量操作时。"],
+    alternatives: [{ component: "DataGrid", when: "需要交互式数据表。" }],
+    anatomy: [
+      { part: "Term", purpose: "字段名称。" },
+      { part: "Description", purpose: "字段值。" },
+    ],
+    behavior: {
+      model: "渲染语义 dl/dt/dd，布局由 items 数量决定。",
+      states: ["stacked", "columns"],
+    },
+    interaction: {
+      keyboard: ["DescriptionList 不新增键盘操作。"],
+      focus: "内部链接或操作保留自身焦点。",
+    },
+    related: ["Table", "List"],
+    keywords: ["description list", "key value", "metadata", "字段", "详情"],
+    exampleIds: ["description-list-default"],
+  },
+  {
+    name: "List",
+    level: "reference",
+    definition: "以统一结构展示标题、说明和可选尾随内容的条目集合。",
+    useWhen: ["需要轻量、可扫描的语义列表。"],
+    avoidWhen: ["需要排序、筛选或复杂行交互时。"],
+    alternatives: [{ component: "Table", when: "需要列对齐的数据表。" }],
+    anatomy: [{ part: "List item", purpose: "承载标题、说明和尾随内容。" }],
+    behavior: {
+      model: "由 items 渲染语义列表，不维护选择状态。",
+      states: ["default", "empty"],
+    },
+    interaction: {
+      keyboard: ["列表项本身不可交互。"],
+      focus: "条目内链接或按钮保持原生焦点。",
+    },
+    related: ["DescriptionList", "Table", "TreeView"],
+    keywords: ["list", "items", "collection", "列表", "条目"],
+    exampleIds: ["list-default"],
+  },
+  {
+    name: "Table",
+    level: "reference",
+    definition: "以语义 table 展示静态或服务端数据，并支持轻量行动作。",
+    useWhen: ["数据列较少且不需要完整 DataGrid 状态管理时。"],
+    avoidWhen: ["需要排序、筛选、列配置、虚拟化或批量选择时。"],
+    alternatives: [{ component: "DataGrid", when: "需要交互式数据工作台。" }],
+    anatomy: [
+      { part: "Caption", purpose: "说明表格用途。" },
+      { part: "Header", purpose: "列标题。" },
+      { part: "Rows", purpose: "数据行和可选操作。" },
+    ],
+    behavior: {
+      model: "由 data、columns 和 getRowKey 渲染语义表格。",
+      states: ["default", "empty"],
+    },
+    interaction: {
+      keyboard: ["可点击行保持键盘可达。"],
+      focus: "行操作提供可读名称。",
+    },
+    related: ["DataGrid", "DescriptionList"],
+    keywords: ["table", "semantic", "rows", "表格", "数据"],
+    exampleIds: ["table-default"],
+  },
+];

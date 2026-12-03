@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07090d"/>
+      <stop offset="0.5" stop-color="#111722"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#b8e9ff" stop-opacity="0.74"/>
+      <stop offset="0.34" stop-color="#567dff" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#567dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orb" x1="0.18" y1="0.08" x2="0.82" y2="0.92">
+      <stop offset="0" stop-color="#f3fbff"/>
+      <stop offset="0.22" stop-color="#8bcfff"/>
+      <stop offset="0.52" stop-color="#263f99"/>
+      <stop offset="0.78" stop-color="#111827"/>
+      <stop offset="1" stop-color="#7dc7ff"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#83d8ff" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#b9f0ff" stop-opacity="0.9"/>
+      <stop offset="0.7" stop-color="#8ba8ff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#8ba8ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#202a3e" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#080a0f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="32"/>
+    </filter>
+    <filter id="soft">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse">
+      <path d="M54 0H0V54" fill="none" stroke="#a8c8ff" stroke-opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <ellipse cx="800" cy="535" rx="520" ry="390" fill="url(#glow)" opacity="0.76" filter="url(#blur)"/>
+  <path d="M0 720C310 640 415 810 780 710s522-38 820 75v215H0Z" fill="url(#floor)"/>
+  <ellipse cx="802" cy="648" rx="356" ry="86" fill="#080c15" opacity="0.82"/>
+  <g transform="translate(800 467) rotate(-14)">
+    <ellipse rx="415" ry="154" fill="none" stroke="url(#ring)" stroke-width="2.2" opacity="0.78"/>
+    <ellipse rx="338" ry="116" fill="none" stroke="url(#ring)" stroke-width="1.2" opacity="0.52"/>
+    <ellipse rx="257" ry="82" fill="none" stroke="url(#ring)" stroke-width="1" opacity="0.35"/>
+  </g>
+  <g transform="translate(800 430)">
+    <circle r="185" fill="#0c1834" opacity="0.85" filter="url(#blur)"/>
+    <circle r="154" fill="url(#orb)" stroke="#dff8ff" stroke-opacity="0.38" stroke-width="2"/>
+    <path d="M-95-112C-24-173 92-158 138-82 72-101 26-77-1-30-31 22-87 31-136-1-127-43-116-79-95-112Z" fill="#ffffff" opacity="0.22" filter="url(#soft)"/>
+    <path d="M-128 72C-74 134 34 163 115 108 70 131 7 123-38 91-81 60-109 25-128-14Z" fill="#9ae1ff" opacity="0.24" filter="url(#soft)"/>
+    <ellipse rx="48" ry="21" cy="-116" fill="#ffffff" opacity="0.66" filter="url(#soft)"/>
+  </g>
+  <g fill="#e7f7ff">
+    <circle cx="305" cy="262" r="2.2" opacity="0.75"/>
+    <circle cx="1239" cy="192" r="1.8" opacity="0.48"/>
+    <circle cx="1371" cy="442" r="2.6" opacity="0.7"/>
+    <circle cx="253" cy="594" r="1.5" opacity="0.4"/>
+    <circle cx="1174" cy="766" r="2" opacity="0.55"/>
+  </g>
+  <path d="M165 225h256M1179 818h256" stroke="#a8c8ff" stroke-opacity="0.2"/>
+  <path d="M165 218v14M1427 811v14" stroke="#a8c8ff" stroke-opacity="0.38"/>
+</svg>

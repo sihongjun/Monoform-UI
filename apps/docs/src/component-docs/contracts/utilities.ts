@@ -1,0 +1,172 @@
+import type { ComponentDocContract } from "./schema";
+
+function utilityContract(
+  contract: Omit<ComponentDocContract, "level" | "alternatives">,
+): ComponentDocContract {
+  return {
+    level: "reference",
+    alternatives: [],
+    ...contract,
+  };
+}
+
+export const utilityContracts: ComponentDocContract[] = [
+  utilityContract({
+    name: "ThemePortal",
+    definition: "将浮层内容渲染到指定主题根，同时保留主题和上下文。",
+    useWhen: ["Portal 内容需要与当前 Monoform 主题根保持令牌一致。"],
+    avoidWhen: ["内容应保留在 DOM 局部层叠上下文中。"],
+    anatomy: [
+      { part: "Portal host", purpose: "将内容传送到主题根。" },
+      { part: "Theme boundary", purpose: "保持 Monoform 令牌和语言上下文。" },
+    ],
+    behavior: {
+      model: "挂载时创建传送目标，卸载时清理节点。",
+      states: ["mounted", "unmounted"],
+    },
+    interaction: {
+      keyboard: ["Portal 本身不新增键盘操作。"],
+      focus: "内部交互保留自身焦点语义。",
+    },
+    keywords: ["portal", "theme", "overlay", "主题", "传送门"],
+    exampleIds: ["theme-portal"],
+  }),
+  utilityContract({
+    name: "VisuallyHidden",
+    definition: "为辅助技术保留内容，同时在视觉界面中隐藏该元素。",
+    useWhen: ["图标按钮、章节或状态需要额外可访问文本。"],
+    avoidWhen: ["内容对视觉用户也重要，不能真正隐藏时。"],
+    anatomy: [{ part: "Hidden content", purpose: "保留在可访问树中但不显示。" }],
+    behavior: {
+      model: "使用视觉隐藏样式而不设置 aria-hidden。",
+      states: ["hidden-visually"],
+    },
+    interaction: {
+      keyboard: ["隐藏文本不新增键盘操作。"],
+      focus: "不进入焦点顺序。",
+    },
+    keywords: ["visually hidden", "accessibility", "screen reader", "视觉隐藏"],
+    exampleIds: ["visually-hidden"],
+  }),
+  utilityContract({
+    name: "VisuallyHiddenText",
+    definition: "VisuallyHidden 的文本专用便捷形式。",
+    useWhen: ["需要向可访问树补充纯文本标签。"],
+    avoidWhen: ["需要隐藏复杂子结构时。"],
+    anatomy: [{ part: "Hidden text span", purpose: "提供纯文本可访问名称或说明。" }],
+    behavior: {
+      model: "渲染视觉隐藏的 span。",
+      states: ["hidden-visually"],
+    },
+    interaction: {
+      keyboard: ["隐藏文本不新增键盘操作。"],
+      focus: "不进入焦点顺序。",
+    },
+    keywords: ["visually hidden text", "a11y", "文本隐藏", "辅助技术"],
+    exampleIds: ["visually-hidden-text"],
+  }),
+  utilityContract({
+    name: "useTheme",
+    definition: "读取和更新当前 Monoform 主题模式与密度。",
+    useWhen: ["产品控件需要切换或响应当前主题和密度。"],
+    avoidWhen: ["组件不需要主题状态时。"],
+    keywords: ["hook", "theme", "density", "主题", "密度"],
+    exampleIds: ["use-theme"],
+  }),
+  utilityContract({
+    name: "useLocale",
+    definition: "读取当前语言、组件文案和日期/数字格式化方法。",
+    useWhen: ["自定义组件需要与 LocaleProvider 文案保持一致。"],
+    avoidWhen: ["组件只接收显式文本且无内置文案时。"],
+    keywords: ["hook", "locale", "i18n", "语言", "格式化"],
+    exampleIds: ["use-locale"],
+  }),
+  utilityContract({
+    name: "useControllableState",
+    definition: "统一实现受控与非受控状态及变更回调。",
+    useWhen: ["新组件同时需要 value/defaultValue/onChange 契约。"],
+    avoidWhen: ["状态完全由组件内部私有管理且没有受控需求时。"],
+    keywords: ["hook", "controlled", "state", "受控", "状态"],
+    exampleIds: ["use-controllable-state"],
+  }),
+  utilityContract({
+    name: "useMicrophone",
+    definition: "封装麦克风权限、输入电平和录音状态。",
+    useWhen: ["自定义语音界面需要复用语音输入生命周期。"],
+    avoidWhen: ["产品不涉及语音输入或需要完全独立音频管线时。"],
+    keywords: ["hook", "microphone", "voice", "麦克风", "语音"],
+    exampleIds: ["use-microphone"],
+  }),
+  utilityContract({
+    name: "useVoiceRingMicrophone",
+    definition: "为 VoiceRing 提供麦克风与情绪状态联动。",
+    useWhen: ["需要把语音输入状态映射到 VoiceRing。"],
+    avoidWhen: ["只有静态环形装饰时。"],
+    keywords: ["hook", "voice ring", "microphone", "语音环"],
+    exampleIds: ["use-voice-ring-microphone"],
+  }),
+  utilityContract({
+    name: "useAppShell",
+    definition: "读取 AppShell 的侧栏折叠、开放状态和控制器。",
+    useWhen: ["AppShell 子组件需要控制导航状态。"],
+    avoidWhen: ["组件不在 AppShell 上下文中。"],
+    keywords: ["hook", "app shell", "sidebar", "应用外壳", "侧栏"],
+    exampleIds: ["use-app-shell"],
+  }),
+  utilityContract({
+    name: "useOptionalAppShell",
+    definition: "在 AppShell 可能存在也可能不存在的组件中安全读取外壳上下文。",
+    useWhen: ["共享组件需要兼容独立预览和 AppShell 内部。"],
+    avoidWhen: ["组件明确要求 AppShell 上下文时。"],
+    keywords: ["hook", "optional", "app shell", "可选上下文"],
+    exampleIds: ["use-optional-app-shell"],
+  }),
+  utilityContract({
+    name: "useMetalBend",
+    definition: "提供 MetalFx 的弯曲、反射和渲染状态控制。",
+    useWhen: ["自定义金属组件需要复用材质渲染逻辑。"],
+    avoidWhen: ["不需要 WebGL 金属效果时。"],
+    keywords: ["hook", "metal", "webgl", "金属", "渲染"],
+    exampleIds: ["use-metal-bend"],
+  }),
+  utilityContract({
+    name: "useMetalTextReflection",
+    definition: "为金属文字提供反射位置和动画状态。",
+    useWhen: ["需要在 MetalText 之上构建定制标题效果。"],
+    avoidWhen: ["普通文本足以满足需求时。"],
+    keywords: ["hook", "metal text", "reflection", "金属文字"],
+    exampleIds: ["use-metal-text-reflection"],
+  }),
+  utilityContract({
+    name: "cn",
+    definition: "合并条件 class 并去除冲突的工具函数。",
+    useWhen: ["组件需要组合 className 和条件 class。"],
+    avoidWhen: ["手工拼接 class 足够清晰且无冲突时。"],
+    keywords: ["utility", "classnames", "merge", "类名", "工具"],
+    exampleIds: ["cn-utility"],
+  }),
+  utilityContract({
+    name: "zhCNMessages",
+    definition: "导出简体中文默认组件文案包。",
+    useWhen: ["需要检查、扩展或合并中文默认文案。"],
+    avoidWhen: ["只需使用 LocaleProvider 默认中文时。"],
+    keywords: ["locale", "zh-CN", "messages", "中文", "文案"],
+    exampleIds: ["zh-cn-messages"],
+  }),
+  utilityContract({
+    name: "enUSMessages",
+    definition: "导出英文默认组件文案包。",
+    useWhen: ["需要检查、扩展或合并英文默认文案。"],
+    avoidWhen: ["项目只支持中文时。"],
+    keywords: ["locale", "en-US", "messages", "英文", "文案"],
+    exampleIds: ["en-us-messages"],
+  }),
+  utilityContract({
+    name: "aiStatusLabels",
+    definition: "导出 AI 状态的默认英文可读标签映射。",
+    useWhen: ["自定义 AI 状态展示需要复用稳定状态名称。"],
+    avoidWhen: ["产品已通过 LocaleProvider 覆盖本地化状态时。"],
+    keywords: ["ai status", "labels", "mapping", "状态标签"],
+    exampleIds: ["ai-status-labels"],
+  }),
+];

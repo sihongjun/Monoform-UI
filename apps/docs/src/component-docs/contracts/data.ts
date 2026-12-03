@@ -1,0 +1,228 @@
+import type { ComponentDocContract } from "./schema";
+
+export const dataComponentContracts: ComponentDocContract[] = [
+  {
+    name: "FilterBuilder",
+    level: "reference",
+    definition: "以字段、操作符和值组成结构化筛选条件。",
+    useWhen: ["用户需要组合多条结构化筛选条件。"],
+    avoidWhen: ["只有简单关键词搜索或固定筛选标签时。"],
+    alternatives: [{ component: "SearchInput", when: "只需要关键词搜索。" }],
+    anatomy: [
+      { part: "Match mode", purpose: "选择全部或任一。" },
+      { part: "Rule", purpose: "字段、操作符和值。" },
+      { part: "Add/remove", purpose: "管理规则集合。" },
+    ],
+    behavior: {
+      model: "受控或非受控规则数组与 match 模式。",
+      states: ["empty", "editing", "valid", "invalid"],
+    },
+    interaction: {
+      keyboard: ["每个控件保留自身键盘行为。"],
+      focus: "新增或删除规则后焦点转移到合理相邻控件。",
+    },
+    related: ["SearchInput", "DataGrid"],
+    keywords: ["filter builder", "conditions", "filters", "筛选器", "条件"],
+    exampleIds: ["filter-builder-default"],
+  },
+  {
+    name: "ColumnSettings",
+    level: "reference",
+    definition: "管理数据列显隐、顺序、固定方式和宽度。",
+    useWhen: ["数据表列较多，用户需要自定义可见结构。"],
+    avoidWhen: ["列数量很少或列配置不应由用户控制时。"],
+    alternatives: [{ component: "DataGrid", when: "使用内置列配置入口。" }],
+    anatomy: [
+      { part: "Column row", purpose: "列名称、显隐和宽度控制。" },
+      { part: "Order controls", purpose: "移动列顺序。" },
+      { part: "Pin control", purpose: "固定列。" },
+    ],
+    behavior: {
+      model: "由 column settings 状态控制并回调完整配置。",
+      states: ["default", "hidden", "pinned", "resized"],
+    },
+    interaction: {
+      keyboard: ["显隐、移动、固定和宽度控件均可键盘操作。"],
+      focus: "同排控件保持等高并维持操作顺序。",
+    },
+    related: ["DataGrid", "SavedViews"],
+    keywords: ["column settings", "columns", "visibility", "列设置", "列宽"],
+    exampleIds: ["column-settings-default"],
+  },
+  {
+    name: "SavedViews",
+    level: "reference",
+    definition: "保存和切换用户定义的表格视图配置。",
+    useWhen: ["用户需要在多个筛选、列和排序配置间复用切换。"],
+    avoidWhen: ["视图只是临时筛选状态或不可共享配置时。"],
+    alternatives: [{ component: "FilterBuilder", when: "只需编辑筛选条件。" }],
+    anatomy: [
+      { part: "View item", purpose: "显示名称、说明和共享状态。" },
+      { part: "View actions", purpose: "重命名和删除。" },
+    ],
+    behavior: {
+      model: "activeId 选择视图，回传 onSelect、onCreate、onRename、onDelete。",
+      states: ["default", "active", "system", "empty"],
+    },
+    interaction: {
+      keyboard: ["视图项和操作按钮可键盘操作。"],
+      focus: "菜单关闭后返回对应视图操作。",
+    },
+    related: ["DataGrid", "ColumnSettings"],
+    keywords: ["saved views", "table views", "保存视图", "视图"],
+    exampleIds: ["saved-views-default"],
+  },
+  {
+    name: "BulkActionBar",
+    level: "reference",
+    definition: "在选中多行后集中展示批量操作和清除入口。",
+    useWhen: ["数据表支持多选且存在批量命令。"],
+    avoidWhen: ["没有多选或批量操作无法撤销时。"],
+    alternatives: [{ component: "Toolbar", when: "操作不依赖批量选择。" }],
+    anatomy: [
+      { part: "Selection count", purpose: "说明选中数量。" },
+      { part: "Actions", purpose: "承载批量操作。" },
+      { part: "Clear", purpose: "清除选择。" },
+    ],
+    behavior: {
+      model: "selectedCount 为 0 时不渲染；onClear 清除选择。",
+      states: ["hidden", "visible", "disabled"],
+    },
+    interaction: {
+      keyboard: ["所有批量动作和清除按钮可键盘操作。"],
+      focus: "出现时不强制抢焦点。",
+    },
+    related: ["DataGrid", "Toolbar"],
+    keywords: ["bulk actions", "selected rows", "批量操作", "多选"],
+    exampleIds: ["bulk-action-bar"],
+  },
+  {
+    name: "TreeView",
+    level: "reference",
+    definition: "展示可展开、选择和键盘导航的层级数据。",
+    useWhen: ["用户需要浏览资源层级并选择节点。"],
+    avoidWhen: ["数据是扁平列表或仅需要表单树选择时。"],
+    alternatives: [{ component: "TreeSelect", when: "主要任务是表单选值。" }],
+    anatomy: [
+      { part: "Tree row", purpose: "显示层级、展开控制和节点内容。" },
+      { part: "Toggle", purpose: "展开或收起子节点。" },
+    ],
+    behavior: {
+      model: "受控或非受控展开集合，selected 与 onSelect 表达当前节点。",
+      states: ["collapsed", "expanded", "selected", "disabled"],
+    },
+    interaction: {
+      keyboard: ["上下移动，左右展开/收起，Enter/Space 选择。"],
+      focus: "使用 roving focus，行间保持 1px 网格间隔。",
+    },
+    related: ["TreeSelect", "List"],
+    keywords: ["tree view", "hierarchy", "resources", "树形视图", "层级"],
+    exampleIds: ["tree-view-default"],
+  },
+  {
+    name: "Timeline",
+    level: "reference",
+    definition: "按时间顺序展示活动、状态变化、工具执行和相关详情。",
+    useWhen: ["用户需要理解事件顺序、执行轨迹或历史记录。"],
+    avoidWhen: ["内容不是时间序列或只需普通列表时。"],
+    alternatives: [{ component: "List", when: "不需要时间线语义。" }],
+    anatomy: [
+      { part: "Marker", purpose: "显示事件状态或图标。" },
+      { part: "Content", purpose: "承载标题、描述、时间和操作。" },
+    ],
+    behavior: {
+      model: "由 items 顺序渲染，status 控制标记色调。",
+      states: ["default", "success", "warning", "danger"],
+    },
+    interaction: {
+      keyboard: ["Timeline 本身不新增键盘操作。"],
+      focus: "内部链接和操作保留原生焦点。",
+    },
+    related: ["List", "CheckList", "ToolCall"],
+    keywords: ["timeline", "history", "activity", "时间线", "历史"],
+    exampleIds: ["timeline-default"],
+  },
+  {
+    name: "MediaGrid",
+    level: "complete",
+    definition: "以标准网格或真实测量瀑布流排布图片、视频封面和视觉素材集合。",
+    useWhen: ["素材主要是图片或视觉媒体，且卡片高度可能不同。"],
+    avoidWhen: ["内容主要是文档元数据、表格数据或需要列对齐比较时。"],
+    alternatives: [
+      { component: "DataGrid", when: "素材需要列排序、筛选和结构化比较。" },
+      { component: "List", when: "媒体不是主要内容，只需要紧凑条目。" },
+    ],
+    anatomy: [
+      { part: "标准网格", purpose: "统一图片裁切比例并保持扫描节奏。" },
+      { part: "瀑布流列", purpose: "按实际测量高度分配素材。" },
+      { part: "媒体项", purpose: "承载图片、标题、说明和状态。" },
+      { part: "空状态", purpose: "说明没有可展示媒体。" },
+    ],
+    behavior: {
+      model:
+        "标准布局使用响应式 CSS Grid；瀑布流首屏按列轮转，追加素材根据 ResizeObserver 实测的当前列高进入最低列。",
+      states: ["grid", "masonry", "loading", "empty", "image-error"],
+      events: ["onSelect"],
+    },
+    interaction: {
+      keyboard: ["有链接或 onSelect 的媒体项保持完整键盘操作。"],
+      focus: "媒体项保留可见焦点，装饰图片不单独获得焦点。",
+    },
+    content: {
+      labels: ["每张图片必须提供可解释的 alt；标题补充业务语义。"],
+      empty: "空状态说明没有素材或筛选结果。",
+      error: "图片加载失败时显示带可访问名称的回退块。",
+      localization: "空状态和内置说明使用 LocaleProvider。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "网格间距使用 Monoform spacing token。",
+      responsive:
+        "标准网格按最小列宽自动换列；瀑布流通过 ResizeObserver 更新真实列数，不推断图片比例。",
+    },
+    related: ["List", "DataGrid"],
+    keywords: ["media grid", "masonry", "waterfall", "image list", "图片", "瀑布流"],
+    exampleIds: ["media-grid-standard", "media-grid-masonry"],
+  },
+  {
+    name: "DocumentList",
+    level: "complete",
+    definition: "以紧凑列表或卡片集合排布文档、报表和文件元数据。",
+    useWhen: ["需要同时展示文档名称、类型、大小、更新时间、负责人和状态。"],
+    avoidWhen: ["文件只是对话附件，或内容需要表格列比较时。"],
+    alternatives: [
+      { component: "AttachmentList", when: "文件是智能体对话附件。" },
+      { component: "Table", when: "文档元数据需要列对齐和排序。" },
+      { component: "List", when: "不需要文档类型和文件元数据。" },
+    ],
+    anatomy: [
+      { part: "文件图标", purpose: "快速识别文档类型。" },
+      { part: "文档标题", purpose: "打开文档或执行选择。" },
+      { part: "摘要与标签", purpose: "提供业务分类和说明。" },
+      { part: "元数据", purpose: "展示类型、大小、更新时间、负责人和状态。" },
+    ],
+    behavior: {
+      model: "list 使用分隔行，cards 使用响应式卡片网格；交互由 href 或 onSelect 决定。",
+      states: ["list", "cards", "disabled", "empty"],
+      events: ["onSelect"],
+    },
+    interaction: {
+      keyboard: ["文档链接和选择按钮遵循原生键盘行为。"],
+      focus: "焦点只落在可执行标题上，列表项本身不抢占焦点。",
+    },
+    content: {
+      labels: ["标题使用真实文件名或文档名称，元数据保持可扫描。"],
+      empty: "空状态说明没有上传、匹配或可访问的文档。",
+      error: "无权限或失败不得伪装成空文档。",
+      localization: "大小、日期和内置操作由 LocaleProvider 格式化。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "列表行和卡片间距继承密度。",
+      responsive: "宽屏保持列表元数据右对齐；窄屏将元数据换到标题下方。",
+    },
+    related: ["AttachmentList", "List", "Table"],
+    keywords: ["document list", "files", "reports", "文档", "文件", "报表"],
+    exampleIds: ["document-list-list", "document-list-cards"],
+  },
+];

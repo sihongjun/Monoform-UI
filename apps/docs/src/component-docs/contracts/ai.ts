@@ -1,0 +1,745 @@
+import type { ComponentDocContract } from "./schema";
+
+export const aiComponentContracts: ComponentDocContract[] = [
+  {
+    name: "AIStatusOrb",
+    level: "reference",
+    definition: "用低噪声动态球体表达智能体当前活动状态，不承载正文内容。",
+    useWhen: ["需要在窄空间中持续表达思考、搜索、运行或错误状态。"],
+    avoidWhen: ["状态文字本身是完成任务所必需的信息时。"],
+    alternatives: [
+      { component: "AIStatusPill", when: "需要同时展示状态图标和可读文案。" },
+    ],
+    anatomy: [
+      { part: "状态画布", purpose: "渲染当前智能体活动状态。" },
+      { part: "无障碍隐藏层", purpose: "装饰画布不进入辅助技术名称。" },
+    ],
+    behavior: {
+      model: "由 state 控制视觉阶段，动画只表达活动，不替代业务状态。",
+      states: ["thinking", "searching", "listening", "solving", "speaking", "error"],
+    },
+    interaction: {
+      keyboard: ["装饰状态不新增键盘操作。"],
+      focus: "不可聚焦，附近必须提供可读状态或标签。",
+    },
+    related: ["AIStatusPill", "ThinkingOrb"],
+    keywords: ["ai", "status", "orb", "loading", "thinking", "状态"],
+    exampleIds: ["ai-status-orb"],
+  },
+  {
+    name: "AIStatusPill",
+    level: "reference",
+    definition: "将智能体状态球与本地化状态文字组合成可扫描的状态标签。",
+    useWhen: ["需要在页面头部、消息或运行摘要中显示明确 AI 状态。"],
+    avoidWhen: ["只需要装饰性动效，且旁边已有清晰状态文本时。"],
+    alternatives: [
+      { component: "AIStatusOrb", when: "空间有限且状态可以由上下文说明。" },
+      { component: "Badge", when: "状态不需要动态效果。" },
+    ],
+    anatomy: [
+      { part: "状态球", purpose: "提供活动感。" },
+      { part: "状态文字", purpose: "提供可读、可本地化的状态名称。" },
+    ],
+    behavior: {
+      model: "state 同时驱动状态球和默认状态文案。",
+      states: ["thinking", "searching", "listening", "solving", "speaking", "error"],
+    },
+    interaction: {
+      keyboard: ["状态标签不可聚焦。"],
+      focus: "作为状态信息保持可读，不抢占焦点。",
+    },
+    related: ["AIStatusOrb", "StatusDot", "Badge"],
+    keywords: ["ai", "status", "pill", "状态", "运行中"],
+    exampleIds: ["ai-status-pill"],
+  },
+  {
+    name: "StreamingText",
+    level: "reference",
+    definition: "表达正在流式生成或已经完成的文本，并显示明确的流式游标。",
+    useWhen: ["回复文本会增量到达，需要让用户感知生成仍在继续。"],
+    avoidWhen: ["一次性静态文本或需要复杂排版的富内容。"],
+    alternatives: [{ component: "Text", when: "内容已经完整且不需要流式状态。" }],
+    anatomy: [
+      { part: "文本内容", purpose: "承载增量或最终回复。" },
+      { part: "流式游标", purpose: "在 streaming 状态下提示继续生成。" },
+    ],
+    behavior: {
+      model: "由 text/children 和 state 控制显示内容与完成状态。",
+      states: ["streaming", "complete", "interrupted"],
+    },
+    interaction: {
+      keyboard: ["文本本身不增加键盘操作。"],
+      focus: "不自动抢焦点，流式播报由 ChatThread 或 aria-live 区域协调。",
+    },
+    related: ["ChatMessage", "ChatThread"],
+    keywords: ["stream", "text", "streaming", "流式", "回复"],
+    exampleIds: ["streaming-text"],
+  },
+  {
+    name: "AgentInput",
+    level: "complete",
+    definition: "面向智能体任务的结构化输入器，统一文本、模型、参数、附件和提交状态。",
+    useWhen: ["用户需要用自然语言启动任务，并可能需要选择模型或附件。"],
+    avoidWhen: ["只需要普通单行搜索或简单表单输入。"],
+    alternatives: [
+      { component: "Textarea", when: "不需要模型、参数、附件或 Agent 提交契约。" },
+      { component: "Input", when: "只需短文本或单行字段。" },
+    ],
+    anatomy: [
+      { part: "提示词输入区", purpose: "接收任务描述。" },
+      { part: "模型与参数控件", purpose: "配置执行策略。" },
+      { part: "附件区", purpose: "提供文件和上下文。" },
+      { part: "提交操作", purpose: "发送结构化 payload。" },
+    ],
+    behavior: {
+      model: "支持受控和非受控文本、模型、参数与文件；提交后返回统一 payload。",
+      states: ["default", "focused", "loading", "disabled", "error"],
+      events: ["onSubmit", "onValueChange", "onModelChange", "onFilesChange", "onError"],
+    },
+    interaction: {
+      keyboard: ["Enter 提交。", "Shift + Enter 换行。"],
+      focus: "输入、参数、附件和发送操作保持顺序 Tab 路径。",
+    },
+    content: {
+      labels: ["提交按钮、模型和参数需要明确可读名称。"],
+      error: "提交失败必须通过 onError 或可见反馈说明。",
+      localization: "快捷键、附件和状态文案随 LocaleProvider 变更。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "继承当前密度。",
+      responsive:
+        "模型与参数选择框按当前文案、固定内边距和图标留白定宽；超长文案在容器内省略，移动端工具栏换行，发送按钮保持可见。",
+    },
+    related: ["ChatThread", "AttachmentList"],
+    keywords: ["agent", "input", "composer", "prompt", "模型", "附件", "输入"],
+    exampleIds: ["agent-input-default", "agent-input-compact"],
+  },
+  {
+    name: "AICreationInput",
+    level: "complete",
+    definition:
+      "面向 AI 媒体生成的结构化创作输入器，统一提示词、参考素材、主体引用、模型、输出尺寸、数量和提交状态。",
+    useWhen: ["用户需要组合提示词和生成参数，提交图片或后续媒体生成任务。"],
+    avoidWhen: ["只是执行普通 Agent 任务，或不需要生成模式和输出参数时。"],
+    alternatives: [
+      { component: "AgentInput", when: "任务是智能体执行，而不是媒体生成。" },
+      { component: "Upload", when: "唯一任务只是选择和上传文件。" },
+    ],
+    anatomy: [
+      { part: "参考媒体区", purpose: "上传并预览参考图片。" },
+      { part: "提示词输入区", purpose: "输入创作描述并引用主体。" },
+      { part: "生成模式与模型", purpose: "选择创作类型和生成模型。" },
+      { part: "综合输出设置", purpose: "配置比例、分辨率、宽高和锁比。" },
+      { part: "生成数量与提交区", purpose: "设置数量、查看额度并提交。" },
+    ],
+    behavior: {
+      model:
+        "支持受控和非受控 AICreationDraft；综合输出设置同步比例、分辨率与宽高，选择主体时写入 referenceIds，提交时返回完整草稿。",
+      states: ["default", "focused", "loading", "disabled", "error"],
+      events: ["onValueChange", "onSubmit", "onError", "onCreateReference"],
+    },
+    interaction: {
+      keyboard: [
+        "Enter 提交，Shift + Enter 换行。",
+        "@ 面板打开时方向键切换主体，Enter 选择，Escape 关闭。",
+        "综合输出设置使用标准按钮、单选和数值输入键盘行为。",
+      ],
+      focus: "输入、综合设置、数量、主体、上传和提交保持顺序 Tab 路径。",
+    },
+    content: {
+      labels: ["上传、生成模式、模型、比例、分辨率、数量、额度与提交需要明确名称。"],
+      empty: "没有可用主体时展示创建主体入口。",
+      error: "文件类型、上传和提交错误需要可见反馈或由 onError 接管。",
+      localization: "提示词、引用主体、额度与状态文案随 LocaleProvider 变更。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "继承当前密度，工具栏使用统一本地控件高度。",
+      responsive:
+        "桌面保持单行命令栏，移动端参考区、工具栏和操作区换行；综合面板宽度受视口限制。",
+    },
+    related: ["AgentInput", "Upload", "Popover", "MediaGrid"],
+    keywords: [
+      "creation",
+      "image generation",
+      "media",
+      "ratio",
+      "resolution",
+      "AI 创作",
+      "图片生成",
+    ],
+    exampleIds: ["ai-creation-input-default", "ai-creation-input-disabled"],
+  },
+  {
+    name: "ClarificationPrompt",
+    level: "complete",
+    definition: "在 AI 对话中要求用户选择一个或多个明确选项，再继续执行任务。",
+    useWhen: ["智能体缺少关键决策信息，且选项可以预先给出。"],
+    avoidWhen: ["问题完全开放、需要长文本回答，或只是提供立即执行的建议。"],
+    alternatives: [
+      { component: "RadioGroup", when: "只需单个选择且不需要 AI 对话上下文。" },
+      { component: "CheckboxGroup", when: "只需多选且不需要统一提交面板。" },
+    ],
+    anatomy: [
+      { part: "问题说明", purpose: "说明为什么需要用户确认。" },
+      { part: "选项列表", purpose: "提供单选或多选决策。" },
+      { part: "提交操作", purpose: "确认选择并继续任务。" },
+    ],
+    behavior: {
+      model: "single 模式保存字符串，multiple 模式保存字符串数组；提交只返回当前选择。",
+      states: ["single", "multiple", "submitting", "disabled"],
+      events: ["onValueChange", "onSubmit", "onSkip"],
+    },
+    interaction: {
+      keyboard: [
+        "single 模式遵循 radio group 键盘模型：方向键循环移动并选择，Home/End 跳到首尾。",
+        "multiple 模式使用 checkbox 语义，Enter/Space 切换当前项。",
+      ],
+      focus:
+        "single 模式使用 roving tab stop；提交和跳过按钮保留可见焦点，不自动把焦点移出对话。",
+    },
+    content: {
+      labels: ["标题、说明和每个选项必须具备明确业务含义。"],
+      empty: "选项为空时应由上層任务负责，不渲染无法完成的选择。",
+      localization: "默认标题、说明和操作文案随 LocaleProvider 变更。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "选项和操作按钮继承当前密度。",
+      responsive: "选项单列排列，操作按钮换行后保持右对齐。",
+    },
+    related: ["ChatMessage", "RadioGroup", "CheckboxGroup"],
+    keywords: ["clarification", "choice", "prompt", "澄清", "选项", "继续"],
+    exampleIds: ["clarification-prompt-single", "clarification-prompt-multiple"],
+  },
+  {
+    name: "ApprovalRequest",
+    level: "complete",
+    definition: "在 AI 对话中展示待批准操作、风险等级和关键参数，并收集批准或拒绝结果。",
+    useWhen: ["智能体即将执行有副作用或高风险操作，需要用户明确授权。"],
+    avoidWhen: ["只是普通信息提示，或批准必须在阻塞模态中完成时。"],
+    alternatives: [
+      { component: "AlertDialog", when: "批准必须阻塞当前页面并要求强制决策。" },
+      { component: "ToolCall", when: "只需要展示工具执行状态，不需要批准契约。" },
+    ],
+    anatomy: [
+      { part: "风险标题", purpose: "说明待批准操作和风险等级。" },
+      { part: "参数清单", purpose: "展示获批后将执行的关键内容。" },
+      { part: "决策操作", purpose: "批准或拒绝操作。" },
+    ],
+    behavior: {
+      model: "pending 显示决策按钮；approved 或 rejected 显示最终状态并禁用再次决策。",
+      states: ["pending", "approved", "rejected", "disabled"],
+      events: ["onApprove", "onReject"],
+    },
+    interaction: {
+      keyboard: ["批准和拒绝使用标准按钮键盘行为。"],
+      focus: "决策后保留状态反馈，不移动用户到页面其他区域。",
+    },
+    content: {
+      labels: ["必须说明操作目的、风险等级和关键参数。"],
+      error: "执行错误由调用方反馈，不伪造批准成功状态。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "参数行和按钮继承当前密度。",
+      responsive: "参数列表在窄屏改为单列，按钮保持完整可点击区域。",
+    },
+    related: ["ToolCall", "AlertDialog", "Button"],
+    keywords: ["approval", "permission", "risk", "批准", "授权", "风险"],
+    exampleIds: ["approval-request-default"],
+  },
+  {
+    name: "PlanReview",
+    level: "complete",
+    definition: "在 AI 执行复杂任务前展示步骤计划，并允许用户批准或要求调整。",
+    useWhen: ["任务包含多个步骤或副作用，执行前需要用户审查计划。"],
+    avoidWhen: ["任务简单且无需计划审查，或计划只是不可编辑的说明。"],
+    alternatives: [
+      { component: "Stepper", when: "展示普通流程进度，而非 AI 计划审批。" },
+      { component: "List", when: "只需只读步骤列表。" },
+    ],
+    anatomy: [
+      { part: "计划标题", purpose: "说明计划目标和当前审批状态。" },
+      { part: "步骤列表", purpose: "按顺序展示将执行的步骤。" },
+      { part: "审查操作", purpose: "批准计划或要求调整。" },
+    ],
+    behavior: {
+      model: "pending 显示审查操作；approved 和 changes-requested 显示最终状态。",
+      states: ["pending", "approved", "changes-requested", "disabled"],
+      events: ["onApprove", "onRequestChanges"],
+    },
+    interaction: {
+      keyboard: ["步骤保持顺序阅读，审查按钮使用标准键盘行为。"],
+      focus: "审批状态更新通过 status 区域表达，不抢焦点。",
+    },
+    content: {
+      labels: ["步骤名称必须描述可验证动作，说明应指出范围或影响。"],
+      empty: "没有步骤时不提供虚假审批。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "步骤与按钮继承当前密度。",
+      responsive: "步骤始终单列，长说明自然换行。",
+    },
+    related: ["ClarificationPrompt", "ApprovalRequest", "Stepper"],
+    keywords: ["plan", "review", "approval", "计划", "审查", "步骤"],
+    exampleIds: ["plan-review-default"],
+  },
+  {
+    name: "ModelSelector",
+    level: "complete",
+    definition:
+      "展示 AI 模型名称、能力说明、上下文窗口和附加标记，并允许用户切换当前模型。",
+    useWhen: ["模型选择需要展示超出普通 Select 的能力差异或成本信息时。"],
+    avoidWhen: ["模型选项只有名称且普通 Select 已足够时。"],
+    alternatives: [{ component: "Select", when: "模型选项只需名称和基础禁用状态。" }],
+    anatomy: [
+      { part: "模型触发器", purpose: "显示当前模型并打开模型列表。" },
+      { part: "模型选项", purpose: "展示名称、说明、上下文窗口和附加标记。" },
+    ],
+    behavior: {
+      model: "支持受控和非受控选择，选中后关闭选项列表。",
+      states: ["default", "open", "disabled"],
+      events: ["onValueChange"],
+    },
+    interaction: {
+      keyboard: [
+        "触发器使用标准按钮键盘行为。",
+        "打开后使用 roving focus：方向键、Home/End 移动，Enter/Space 选择。",
+      ],
+      focus: "打开后聚焦当前模型；关闭 Popover 后焦点返回模型触发器。",
+    },
+    content: {
+      labels: ["每个模型必须提供稳定名称，能力说明和上下文信息可选。"],
+      empty: "无模型时由产品侧隐藏组件或提供明确空状态。",
+    },
+    visual: {
+      sizes: ["sm", "md"],
+      density: "触发器和选项继承当前密度。",
+      responsive: "触发器按内容收缩，选项面板宽度受视口约束。",
+    },
+    related: ["Select", "ContextMeter", "AgentInput"],
+    keywords: ["model", "selector", "context", "模型", "选择器"],
+    exampleIds: ["model-selector-default"],
+  },
+  {
+    name: "ContextMeter",
+    level: "complete",
+    definition: "展示 AI 上下文或 Token 使用量、预留量和剩余额度，并提供阈值状态。",
+    useWhen: ["用户需要理解当前对话或任务的上下文额度消耗。"],
+    avoidWhen: ["只是普通配额进度，不涉及 AI 上下文策略时。"],
+    alternatives: [
+      { component: "Progress", when: "只需要通用确定性进度，不需要上下文语义。" },
+    ],
+    anatomy: [
+      { part: "使用量标签", purpose: "说明当前使用量与上限。" },
+      { part: "进度轨道", purpose: "展示已使用和预留额度。" },
+      { part: "剩余信息", purpose: "提供可读的剩余上下文。" },
+    ],
+    behavior: {
+      model: "由 used、limit 和 reserved 派生百分比与 warning/danger 阈值。",
+      states: ["info", "warning", "danger", "compact"],
+    },
+    interaction: {
+      keyboard: ["ContextMeter 不可交互。"],
+      focus: "不进入焦点顺序，使用 meter 语义向辅助技术播报。",
+    },
+    content: {
+      labels: ["需要提供可读标签和格式化后的使用量。"],
+      error: "非法上限按 1 处理，使用量限制在 0 到上限之间。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "继承当前密度，轨道高度保持稳定。",
+      responsive: "轨道自适应容器宽度，紧凑模式隐藏标题和剩余文案。",
+    },
+    related: ["Progress", "ModelSelector", "AgentInput"],
+    keywords: ["context", "token", "meter", "上下文", "额度"],
+    exampleIds: ["context-meter-default", "context-meter-compact"],
+  },
+  {
+    name: "ChatThread",
+    level: "reference",
+    definition: "承载消息流的可访问日志区域，并负责新消息播报和自动滚动。",
+    useWhen: ["页面需要展示持续增加的用户、助手、系统或工具消息。"],
+    avoidWhen: ["只是静态通知列表或短对话摘要。"],
+    alternatives: [{ component: "List", when: "内容没有角色、流式或对话顺序语义。" }],
+    anatomy: [
+      { part: "日志容器", purpose: "提供 role=log 和 aria-live 区域。" },
+      { part: "消息子项", purpose: "承载 ChatMessage。" },
+      { part: "空状态", purpose: "在无消息时说明如何开始。" },
+    ],
+    behavior: {
+      model: "监听消息变化并自动滚动到底部；空内容时渲染 empty 或默认空状态。",
+      states: ["empty", "populated", "streaming"],
+    },
+    interaction: {
+      keyboard: ["滚动和内部交互保持原生键盘行为。"],
+      focus: "新消息播报不得强制转移用户焦点。",
+    },
+    related: ["ChatMessage", "StreamingText"],
+    keywords: ["chat", "thread", "conversation", "消息", "会话"],
+    exampleIds: ["agent-conversation"],
+  },
+  {
+    name: "ChatMessage",
+    level: "reference",
+    definition: "表示一条带角色、状态、时间和操作的对话消息。",
+    useWhen: ["需要在 ChatThread 中区分用户、助手、系统或工具消息。"],
+    avoidWhen: ["单条静态说明不需要角色和消息生命周期时。"],
+    alternatives: [{ component: "Card", when: "内容不是对话消息。" }],
+    anatomy: [
+      { part: "头像", purpose: "区分消息角色。" },
+      { part: "头部", purpose: "显示名称、时间和状态。" },
+      { part: "内容区", purpose: "承载文本、推理、工具和引用。" },
+      { part: "操作区", purpose: "提供复制、重试和反馈。" },
+    ],
+    behavior: {
+      model: "role 和 status 决定语义样式、忙碌状态及默认名称。",
+      states: ["idle", "streaming", "complete", "error"],
+    },
+    interaction: {
+      keyboard: ["消息本身不新增键盘操作，内部操作使用各自组件契约。"],
+      focus: "流式状态通过 aria-busy 表达，不抢占焦点。",
+    },
+    related: ["ChatThread", "MessageActions", "ReasoningPanel", "ToolCall"],
+    keywords: ["chat", "message", "assistant", "user", "消息", "回复"],
+    exampleIds: ["agent-message-streaming"],
+  },
+  {
+    name: "MessageActions",
+    level: "reference",
+    definition: "集中提供消息级复制、重试、评价和更多操作。",
+    useWhen: ["消息完成后需要低成本复用、重试或反馈。"],
+    avoidWhen: ["消息尚在生成且操作会产生冲突时。"],
+    alternatives: [{ component: "Toolbar", when: "操作不属于单条消息。" }],
+    anatomy: [
+      { part: "复制操作", purpose: "复制消息内容或触发自定义 onCopy。" },
+      { part: "可选操作组", purpose: "按需提供重试、评价和更多菜单。" },
+    ],
+    behavior: {
+      model: "根据回调是否存在决定操作项；复制提供短暂 copied 状态。",
+      states: ["default", "copied"],
+      events: ["onCopy", "onRetry", "onFeedback", "onMore"],
+    },
+    interaction: {
+      keyboard: ["所有图标按钮可用 Enter/Space 激活。"],
+      focus: "操作按钮保持可见名称和顺序焦点。",
+    },
+    related: ["ChatMessage"],
+    keywords: ["copy", "retry", "feedback", "消息操作", "反馈"],
+    exampleIds: ["message-actions"],
+  },
+  {
+    name: "ReasoningPanel",
+    level: "reference",
+    definition: "折叠展示智能体推理过程、耗时和完成状态。",
+    useWhen: ["需要让用户按需检查推理摘要和执行耗时。"],
+    avoidWhen: ["内容不是推理过程，或必须始终可见时。"],
+    alternatives: [{ component: "Alert", when: "需要持续显示错误或风险说明。" }],
+    anatomy: [
+      { part: "触发器", purpose: "显示标题、状态、耗时和展开状态。" },
+      { part: "内容区", purpose: "展示推理摘要。" },
+    ],
+    behavior: {
+      model: "支持受控和非受控展开，并同步 thinking/complete/error 状态。",
+      states: ["thinking", "complete", "error", "expanded", "collapsed"],
+    },
+    interaction: {
+      keyboard: ["Enter/Space 切换展开状态。"],
+      focus:
+        "触发器保持焦点，内容区使用 aria-labelledby 暴露与标题一致的 region 名称，且不自动夺取焦点。",
+    },
+    related: ["ChatMessage", "ToolCall"],
+    keywords: ["reasoning", "thinking", "推理", "思考", "耗时"],
+    exampleIds: ["reasoning-panel"],
+  },
+  {
+    name: "ToolCall",
+    level: "reference",
+    definition: "展示工具名称、参数、执行状态和等待审批等中间状态。",
+    useWhen: ["智能体调用外部工具，需要展示调用意图和当前状态。"],
+    avoidWhen: ["普通文本步骤不需要工具执行语义时。"],
+    alternatives: [{ component: "Timeline", when: "展示与工具无关的通用活动历史。" }],
+    anatomy: [
+      { part: "工具头部", purpose: "显示图标、名称、标题和状态。" },
+      { part: "参数区", purpose: "展示结构化调用参数。" },
+      { part: "子内容", purpose: "承载 ToolResult 或审批内容。" },
+    ],
+    behavior: {
+      model: "由 status 派生状态标签和色调，children 承载后续结果。",
+      states: ["pending", "running", "awaiting-approval", "complete", "error"],
+    },
+    interaction: {
+      keyboard: ["基础展示不增加键盘操作。"],
+      focus: "审批或展开操作必须由明确子组件提供。",
+    },
+    related: ["ToolResult", "ApprovalRequest"],
+    keywords: ["tool", "call", "toolcall", "工具", "参数", "审批"],
+    exampleIds: ["tool-call-complete", "tool-call-awaiting-approval"],
+  },
+  {
+    name: "ToolResult",
+    level: "reference",
+    definition: "展示工具执行结果、运行状态和错误重试入口。",
+    useWhen: ["工具调用完成、运行中或失败后需要显示结果。"],
+    avoidWhen: ["尚未发生工具调用或结果只是普通助手文本时。"],
+    alternatives: [{ component: "Alert", when: "只需展示持久错误说明。" }],
+    anatomy: [
+      { part: "状态头部", purpose: "显示运行、成功或错误状态。" },
+      { part: "结果内容", purpose: "展示 output 或 children。" },
+      { part: "重试操作", purpose: "错误状态下触发恢复。" },
+    ],
+    behavior: {
+      model: "status 决定 role、状态指示和错误重试可见性。",
+      states: ["running", "success", "error"],
+      events: ["onRetry"],
+    },
+    interaction: {
+      keyboard: ["错误重试按钮可用 Enter/Space 激活。"],
+      focus: "错误结果以 alert 语义播报，不强制聚焦。",
+    },
+    related: ["ToolCall"],
+    keywords: ["tool", "result", "工具结果", "重试"],
+    exampleIds: ["tool-result-success", "tool-result-error"],
+  },
+  {
+    name: "Citation",
+    level: "reference",
+    definition: "表示助手回答中的编号来源，并承载来源、位置和摘要信息。",
+    useWhen: ["回答需要关联可追溯来源或知识库片段。"],
+    avoidWhen: ["没有真实来源，或链接与回答无关时。"],
+    alternatives: [{ component: "Link", when: "只是普通页面链接而非回答引用。" }],
+    anatomy: [
+      { part: "编号", purpose: "与正文引用标记对应。" },
+      { part: "来源信息", purpose: "展示标题、来源和定位。" },
+      { part: "外部链接图标", purpose: "提示将打开外部或详情来源。" },
+    ],
+    behavior: {
+      model: "href 存在时渲染安全链接，否则通过 onClick 打开详情。",
+      states: ["link", "button"],
+    },
+    interaction: {
+      keyboard: ["Enter 激活链接或按钮。"],
+      focus: "编号和来源整体形成一个可聚焦操作。",
+    },
+    related: ["ChatMessage"],
+    keywords: ["citation", "source", "reference", "引用", "来源"],
+    exampleIds: ["citation-links"],
+  },
+  {
+    name: "AttachmentList",
+    level: "reference",
+    definition: "展示对话上下文中的文件附件、上传进度和移除操作。",
+    useWhen: ["需要列出已附加或正在上传的文件。"],
+    avoidWhen: ["只是普通文件列表，且没有对话上下文时。"],
+    alternatives: [
+      { component: "Upload", when: "主要任务是选择和上传文件。" },
+      { component: "List", when: "列表项不是附件。" },
+    ],
+    anatomy: [
+      { part: "文件图标", purpose: "标识附件类型。" },
+      { part: "文件信息", purpose: "显示名称、类型、大小和错误。" },
+      { part: "上传进度", purpose: "表达上传中状态。" },
+      { part: "移除操作", purpose: "从上下文移除附件。" },
+    ],
+    behavior: {
+      model: "根据文件状态派生进度显示，并按 onRemove 是否存在决定移除操作。",
+      states: ["ready", "uploading", "error"],
+    },
+    interaction: {
+      keyboard: ["移除按钮可用 Enter/Space 激活。"],
+      focus: "移除按钮使用包含文件名的可读标签。",
+    },
+    related: ["AgentInput"],
+    keywords: ["attachment", "file", "upload", "附件", "文件"],
+    exampleIds: ["attachment-list"],
+  },
+  {
+    name: "SuggestionList",
+    level: "complete",
+    definition: "展示可以立即执行的后续建议，不等同于复杂规划中的澄清选择。",
+    useWhen: ["回答之后提供少量可立即执行的下一步动作。"],
+    avoidWhen: ["需要用户先选择参数、再确认提交，或需要多选和自由输入时。"],
+    alternatives: [
+      {
+        component: "RadioGroup",
+        when: "临时实现单一选择，但仍需自行补充问题说明和提交状态。",
+      },
+      { component: "Button", when: "只有单个下一步动作。" },
+    ],
+    anatomy: [
+      { part: "标题", purpose: "说明建议用途。" },
+      { part: "建议项", purpose: "展示图标、标签、说明和动作。" },
+    ],
+    behavior: {
+      model: "每项是独立 suggestion action，点击立即触发 onSelect。",
+      states: ["default"],
+      events: ["onSelect"],
+    },
+    interaction: {
+      keyboard: ["每项使用按钮键盘语义。"],
+      focus: "保持线性 Tab 顺序，不实现单选组或复选组语义。",
+    },
+    content: {
+      labels: ["每项使用可执行动词和具体对象。"],
+      localization: "标题、使用建议名称和说明可本地化。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "继承当前密度。",
+      responsive: "建议项自动换行，不压缩为不可读的单行。",
+    },
+    related: ["ChatMessage", "Button"],
+    keywords: ["suggestion", "follow-up", "next action", "建议", "追问"],
+    exampleIds: ["suggestion-list"],
+  },
+  {
+    name: "RunOverview",
+    level: "complete",
+    definition: "以单一数据模块展示一次 AI 评测运行的身份、状态、进度和关键指标。",
+    useWhen: [
+      "Harness 页面需要稳定呈现当前运行、完成比例、模型、时间和运行级指标。",
+      "运行状态会从排队、运行、暂停更新到完成、失败或待复核。",
+    ],
+    avoidWhen: [
+      "只是普通统计卡片，没有运行生命周期或评测语义时。",
+      "需要由组件自行请求、轮询或订阅后端运行状态时。",
+    ],
+    alternatives: [
+      { component: "Card", when: "只需要普通内容容器且没有运行语义。" },
+      { component: "ToolCall", when: "重点是单个工具调用而非整次评测运行。" },
+    ],
+    anatomy: [
+      { part: "运行标题", purpose: "显示运行名称、ID 和评测语境。" },
+      { part: "状态与操作", purpose: "表达生命周期并提供调用方动作。" },
+      { part: "运行元数据", purpose: "显示模型、时间、耗时和 Case 数量。" },
+      { part: "进度与指标", purpose: "显示完成比例和运行级指标。" },
+    ],
+    behavior: {
+      model:
+        "纯受控展示组件。status、progress 和 metrics 均由调用方提供；completedCases/totalCases 可在未提供 progress 时推导进度。",
+      states: [
+        "queued",
+        "running",
+        "paused",
+        "succeeded",
+        "failed",
+        "cancelled",
+        "needs-review",
+      ],
+    },
+    interaction: {
+      keyboard: ["组件本身不新增键盘操作；actions 内控件保留自身契约。"],
+      focus: "不自动抢焦点，状态变化通过 aria-live 区域播报。",
+    },
+    content: {
+      labels: ["标题、模型、时间和 Case 计数必须来自真实运行数据。"],
+      empty: "没有指标时只展示运行身份、状态和可用元数据。",
+      error: "失败状态使用 danger tone，但具体错误原因由调用方放在 actions 或相邻模块。",
+      localization: "状态、元数据标签和进度名称使用 Harness locale。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "使用实色数据模块、1px 分隔线和不高于 14px 的模块圆角。",
+      responsive: "窄屏下状态操作和指标改为纵向排列，不制造横向滚动。",
+    },
+    related: ["Progress", "Badge", "TraceViewer", "EvaluationSummary"],
+    keywords: ["run overview", "evaluation run", "harness", "运行概览", "评测运行"],
+    exampleIds: ["run-overview"],
+  },
+  {
+    name: "TraceViewer",
+    level: "complete",
+    definition:
+      "以嵌套跨度和详情标签页展示 Agent 执行 Trace，帮助定位模型、工具、检索和审批步骤。",
+    useWhen: [
+      "需要查看 Agent 运行的父子跨度、耗时、输入输出、属性和事件。",
+      "需要从失败工具调用快速定位错误，同时保持调用层次。",
+    ],
+    avoidWhen: [
+      "内容只是线性活动历史时，使用 Timeline。",
+      "只需要展示单个工具调用时，使用 ToolCall 与 ToolResult。",
+    ],
+    alternatives: [
+      { component: "TreeView", when: "只需要浏览普通层级数据。" },
+      { component: "Timeline", when: "只需要按时间顺序展示事件。" },
+      { component: "ToolCall", when: "只需要单个工具调用的状态与结果。" },
+    ],
+    anatomy: [
+      { part: "跨度树", purpose: "显示父子关系、类型、耗时和状态。" },
+      { part: "跨度详情", purpose: "显示名称、状态、时间和 ID。" },
+      { part: "详情标签页", purpose: "分别承载输入、输出、属性和事件。" },
+      { part: "错误提示", purpose: "优先暴露跨度失败原因。" },
+    ],
+    behavior: {
+      model:
+        "纯受控展示组件。spans 提供嵌套结构，selectedId 和 expandedIds 支持受控或非受控状态；组件不请求或轮询后端数据。",
+      states: ["default", "loading", "empty", "running", "error", "cancelled"],
+      events: ["onSelectedIdChange", "onExpandedIdsChange"],
+    },
+    interaction: {
+      keyboard: ["复用 TreeView 的方向键、Home/End、左右展开和 Enter/Space 选择契约。"],
+      focus: "移动端进入详情后提供明确返回入口，并保持当前跨度焦点语义。",
+      pointer: ["桌面树与详情并列；移动端先选跨度再进入详情。"],
+    },
+    content: {
+      labels: ["跨度名称应使用用户可识别的 Agent、模型或工具动作。"],
+      empty: "没有 spans 时说明尚未获得 Trace。",
+      error: "错误内容使用 Alert，不要只依赖红色状态。",
+      localization: "跨度类型、状态、详情标签和返回入口全部本地化。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "桌面保持树与详情独立滚动，使用 1px 分隔线。",
+      responsive: "760px 以下切换为跨度列表到详情的两级导航。",
+    },
+    related: ["TreeView", "Timeline", "ToolCall", "ToolResult", "RunOverview"],
+    keywords: ["trace viewer", "span tree", "agent trace", "执行轨迹", "跨度"],
+    exampleIds: ["trace-viewer", "trace-viewer-mobile"],
+  },
+  {
+    name: "EvaluationSummary",
+    level: "complete",
+    definition: "以轻量摘要展示单轮评测或单个 Case 的通过状态、主分数、指标和失败原因。",
+    useWhen: ["需要在 Trace 旁边快速说明本轮结果和主要指标。"],
+    avoidWhen: [
+      "需要编辑评分器、管理多个指标定义或进行复杂 Baseline 对比时。",
+      "内容只是普通状态标签，没有评测结果语义时。",
+    ],
+    alternatives: [
+      { component: "Badge", when: "只需要显示一个状态标签。" },
+      { component: "Progress", when: "只需要展示一个完成度数值。" },
+    ],
+    anatomy: [
+      { part: "结果标题", purpose: "显示评测名称、说明和 verdict。" },
+      { part: "主分数", purpose: "显示最重要的通过分数。" },
+      { part: "指标列表", purpose: "显示少量结果指标。" },
+      { part: "原因", purpose: "在失败或警告时解释结果。" },
+    ],
+    behavior: {
+      model: "纯受控展示组件，status、primaryScore、metrics 和 reason 均来自调用方。",
+      states: ["passed", "failed", "warning", "skipped"],
+    },
+    interaction: {
+      keyboard: ["组件本身不新增键盘操作；actions 内控件保留自身契约。"],
+      focus: "失败原因不强制聚焦，danger Alert 使用可访问告警语义。",
+    },
+    content: {
+      labels: ["指标名称必须能独立理解，不使用含糊缩写。"],
+      empty: "没有分数和指标时只展示 verdict 与说明。",
+      error: "失败原因放在 Alert 中，保持可读文本。",
+      localization: "状态、得分、原因和指标标签使用 Harness locale。",
+    },
+    visual: {
+      sizes: ["md"],
+      density: "使用与 RunOverview 相同的数据模块节奏和指标网格。",
+      responsive: "窄屏单列排列，主分数和状态保持可扫描。",
+    },
+    related: ["RunOverview", "TraceViewer", "Progress", "Badge", "Alert"],
+    keywords: ["evaluation summary", "score", "verdict", "评测摘要", "得分", "通过率"],
+    exampleIds: ["evaluation-summary"],
+  },
+];

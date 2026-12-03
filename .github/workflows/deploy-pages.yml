@@ -32,8 +32,6 @@ jobs:
           VITE_BASE_PATH: /Monoform-UI/
         run: pnpm build
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/docs/dist

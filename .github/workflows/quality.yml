@@ -1,0 +1,55 @@
+name: Quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm design:check
+      - run: pnpm compat:check
+      - run: pnpm skill:check
+      - run: pnpm a11y:signoff:check
+      - run: pnpm a11y:signoff:test
+      - run: pnpm release:notes:test
+      - run: pnpm release:tag:test
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:coverage
+      - run: pnpm build
+      - run: pnpm size:check
+      - run: pnpm startup:check
+      - run: pnpm build:starters
+      - run: pnpm api:check
+      - run: pnpm test:e2e
+      - run: pnpm verify:package
+
+  react-18:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.19.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @monoform-ui/react add -D react@18.2.0 react-dom@18.2.0 @types/react@18 @types/react-dom@18
+      - run: pnpm --filter @monoform-ui/react test

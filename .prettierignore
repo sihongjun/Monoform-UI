@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-demo
+coverage
+playwright-report
+test-results
+outputs
+work
+packages/react/etc
+packages/react/temp
+pnpm-lock.yaml
+*.png

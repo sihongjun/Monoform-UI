@@ -1,0 +1,29 @@
+{
+  "status": "pending",
+  "release": "0.2.0-beta.0",
+  "lastReviewed": "",
+  "voiceOver": {
+    "tester": "",
+    "macos": "",
+    "browser": "",
+    "version": "",
+    "result": "pending",
+    "notes": ""
+  },
+  "nvda": {
+    "tester": "",
+    "windows": "",
+    "browser": "",
+    "version": "",
+    "result": "pending",
+    "notes": ""
+  },
+  "checks": {
+    "documentationShell": "pending",
+    "commandPalette": "pending",
+    "clarificationAndModelSelection": "pending",
+    "dataGrid": "pending",
+    "overlaysAndSidebar": "pending",
+    "streamingAnnouncements": "pending"
+  }
+}

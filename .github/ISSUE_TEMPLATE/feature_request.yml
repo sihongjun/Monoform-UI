@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose a component, pattern or product capability.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Monoform prioritizes SaaS and AI page closure, default visual quality and
+        small composable APIs over component-count parity.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Product problem
+      description: What user workflow is currently difficult or inconsistent?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+      description: Describe the smallest useful API or recipe.
+    validations:
+      required: true
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Expected delivery
+      options:
+        - Existing component improvement
+        - New public component
+        - Page recipe
+        - Documentation or release tooling
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Existing composition or alternatives
+      description: Which Monoform components or external tools could already solve this?

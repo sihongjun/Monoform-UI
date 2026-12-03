@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible defect in Monoform UI.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a defect. Please include a minimal reproduction and
+        the exact Monoform version.
+  - type: input
+    id: version
+    attributes:
+      label: Monoform version
+      placeholder: 0.2.0-beta.0
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Include code, a repository link, or precise steps.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Browser, OS, React version, theme and density
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or recordings
+      description: Add visual evidence for layout, focus or responsive defects.

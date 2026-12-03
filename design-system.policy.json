@@ -1,0 +1,27 @@
+{
+  "sourceRoots": [
+    "apps/docs/src",
+    "starters/saas-dashboard/src",
+    "starters/ai-workspace/src",
+    "starters/settings-admin/src"
+  ],
+  "strict": true,
+  "allowComponentExceptions": true,
+  "enforceProtectedPaths": false,
+  "protectedPaths": [
+    "packages/react/src/styles.css",
+    "packages/react/src/*.tsx",
+    "packages/react/src/*.ts",
+    "apps/docs/src/component-docs/contracts/"
+  ],
+  "bannedDependencies": [
+    "@chakra-ui/",
+    "@emotion/",
+    "@mui/",
+    "@radix-ui/themes",
+    "antd",
+    "bootstrap",
+    "react-bootstrap",
+    "styled-components"
+  ]
+}

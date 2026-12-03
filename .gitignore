@@ -1,0 +1,16 @@
+node_modules
+dist
+.codex
+.DS_Store
+coverage
+packages/react/temp/
+*.log
+work/
+outputs/*
+!outputs/monoform-component-catalog.md
+playwright-report/
+test-results/
+*.tgz
+.env
+.env.*
+!.env.example

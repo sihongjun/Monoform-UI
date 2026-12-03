@@ -11,13 +11,13 @@
     "data-grid",
     "typescript"
   ],
-  "homepage": "https://sihongjun1986-oss.github.io/Monoform-UI/",
+  "homepage": "https://sihongjun.github.io/Monoform-UI/",
   "bugs": {
-    "url": "https://github.com/sihongjun1986-oss/Monoform-UI/issues"
+    "url": "https://github.com/sihongjun/Monoform-UI/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sihongjun1986-oss/Monoform-UI.git",
+    "url": "git+https://github.com/sihongjun/Monoform-UI.git",
     "directory": "packages/react"
   },
   "license": "MIT",

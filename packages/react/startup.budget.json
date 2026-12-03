@@ -1,0 +1,32 @@
+{
+  "budgets": {
+    "core": {
+      "entry": "core.js",
+      "css": ["core.css"],
+      "maxJsGzipKiB": 43,
+      "maxCssGzipKiB": 24,
+      "maxTotalGzipKiB": 65
+    },
+    "ai": {
+      "entry": "ai.js",
+      "css": ["core.css", "effects.css"],
+      "maxJsGzipKiB": 45,
+      "maxCssGzipKiB": 27,
+      "maxTotalGzipKiB": 70
+    },
+    "data": {
+      "entry": "data.js",
+      "css": ["core.css"],
+      "maxJsGzipKiB": 38,
+      "maxCssGzipKiB": 24,
+      "maxTotalGzipKiB": 60
+    },
+    "index": {
+      "entry": "index.js",
+      "css": ["styles.css"],
+      "maxJsGzipKiB": 85,
+      "maxCssGzipKiB": 30,
+      "maxTotalGzipKiB": 110
+    }
+  }
+}

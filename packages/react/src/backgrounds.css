@@ -1,0 +1,463 @@
+.mf-backdrop {
+  --mf-backdrop-strength: 0.45;
+  --mf-backdrop-line: rgba(236, 242, 247, 0.04);
+  --mf-backdrop-line-strong: rgba(236, 242, 247, 0.065);
+  --mf-backdrop-accent: color-mix(in srgb, var(--mf-accent) 28%, transparent);
+  --mf-backdrop-neutral: color-mix(in srgb, var(--mf-text) 7%, transparent);
+  --mf-backdrop-grid-size: 32px;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--mf-canvas);
+  pointer-events: none;
+}
+
+.mf-backdrop[data-fixed] {
+  position: fixed;
+}
+
+.mf-backdrop[data-intensity="medium"] {
+  --mf-backdrop-strength: 0.72;
+}
+
+.mf-backdrop[data-intensity="strong"] {
+  --mf-backdrop-strength: 1;
+  --mf-backdrop-line: rgba(236, 242, 247, 0.055);
+  --mf-backdrop-line-strong: rgba(236, 242, 247, 0.085);
+}
+
+.mf-root[data-mf-theme="light"] .mf-backdrop {
+  --mf-backdrop-line: rgba(13, 18, 23, 0.022);
+  --mf-backdrop-line-strong: rgba(13, 18, 23, 0.04);
+  --mf-backdrop-accent: color-mix(in srgb, var(--mf-accent) 14%, transparent);
+  --mf-backdrop-neutral: color-mix(in srgb, var(--mf-text) 3%, transparent);
+}
+
+.mf-backdrop::before,
+.mf-backdrop::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.mf-backdrop[data-preset="none"]::before,
+.mf-backdrop[data-preset="none"]::after {
+  display: none;
+}
+
+.mf-backdrop[data-preset="grid"]::before {
+  background-image:
+    linear-gradient(to right, var(--mf-backdrop-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mf-backdrop-line) 1px, transparent 1px);
+  background-size: var(--mf-backdrop-grid-size) var(--mf-backdrop-grid-size);
+  opacity: calc(0.9 * var(--mf-backdrop-strength));
+}
+
+.mf-backdrop[data-preset="grid"]::after {
+  display: none;
+}
+
+.mf-backdrop[data-preset="blueprint"]::before {
+  background-image:
+    linear-gradient(to right, var(--mf-backdrop-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mf-backdrop-line) 1px, transparent 1px),
+    linear-gradient(to right, var(--mf-backdrop-line-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mf-backdrop-line-strong) 1px, transparent 1px);
+  background-size:
+    16px 16px,
+    16px 16px,
+    64px 64px,
+    64px 64px;
+  opacity: calc(0.7 * var(--mf-backdrop-strength));
+}
+
+.mf-backdrop[data-preset="blueprint"]::after {
+  background-image: radial-gradient(
+    circle,
+    var(--mf-backdrop-line-strong) 0 1px,
+    transparent 1.5px
+  );
+  background-size: 128px 128px;
+  background-position: 32px 32px;
+  opacity: calc(0.86 * var(--mf-backdrop-strength));
+}
+
+.mf-backdrop[data-preset="ambient"]::before,
+.mf-backdrop[data-preset="aura"]::before {
+  inset: -18%;
+  background:
+    radial-gradient(34% 42% at 24% 22%, var(--mf-backdrop-accent), transparent 72%),
+    radial-gradient(42% 46% at 76% 30%, var(--mf-backdrop-neutral), transparent 76%),
+    radial-gradient(
+      46% 38% at 52% 88%,
+      color-mix(in srgb, var(--mf-backdrop-accent) 62%, transparent),
+      transparent 78%
+    );
+  opacity: calc(0.82 * var(--mf-backdrop-strength));
+  transform: translate3d(-1%, -0.5%, 0) scale(1.04);
+  transform-origin: center;
+}
+
+.mf-backdrop[data-preset="ambient"]::after,
+.mf-backdrop[data-preset="aura"]::after {
+  inset: -24%;
+  background: radial-gradient(
+    24% 32% at 64% 48%,
+    color-mix(in srgb, var(--mf-backdrop-neutral) 72%, transparent),
+    transparent 72%
+  );
+  opacity: calc(0.48 * var(--mf-backdrop-strength));
+  transform: translate3d(1.5%, 1%, 0) scale(1.03);
+  transform-origin: center;
+}
+
+.mf-backdrop[data-preset="ambient"][data-motion="drift"]::before,
+.mf-backdrop[data-preset="aura"][data-motion="drift"]::before {
+  animation: mf-ambient-drift-a 32s ease-in-out infinite;
+}
+
+.mf-backdrop[data-preset="ambient"][data-motion="drift"]::after,
+.mf-backdrop[data-preset="aura"][data-motion="drift"]::after {
+  animation: mf-ambient-drift-b 44s ease-in-out infinite;
+}
+
+.mf-backdrop[data-preset="grain"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.08 * var(--mf-backdrop-strength));
+}
+
+.mf-backdrop[data-preset="grain"]::after {
+  display: none;
+}
+
+.mf-backdrop[data-mask="edges"]::before,
+.mf-backdrop[data-mask="edges"]::after {
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 12%, transparent 76%);
+}
+
+.mf-backdrop[data-mask="top"]::before,
+.mf-backdrop[data-mask="top"]::after {
+  mask-image: linear-gradient(to bottom, #000, transparent 68%);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 68%);
+}
+
+.mf-backdrop[data-mask="center"]::before,
+.mf-backdrop[data-mask="center"]::after {
+  mask-image: radial-gradient(circle at center, #000, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at center, #000, transparent 68%);
+}
+
+.mf-backdrop[data-mask="none"]::before,
+.mf-backdrop[data-mask="none"]::after {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+@keyframes mf-ambient-drift-a {
+  0%,
+  100% {
+    opacity: calc(0.76 * var(--mf-backdrop-strength));
+    transform: translate3d(-1%, -0.5%, 0) scale(1.04);
+  }
+
+  50% {
+    opacity: calc(0.88 * var(--mf-backdrop-strength));
+    transform: translate3d(1.5%, 1.25%, 0) scale(1.065);
+  }
+}
+
+@keyframes mf-ambient-drift-b {
+  0%,
+  100% {
+    opacity: calc(0.42 * var(--mf-backdrop-strength));
+    transform: translate3d(1.5%, 1%, 0) scale(1.03);
+  }
+
+  50% {
+    opacity: calc(0.54 * var(--mf-backdrop-strength));
+    transform: translate3d(-2%, -1.5%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-backdrop[data-motion="drift"]::before,
+  .mf-backdrop[data-motion="drift"]::after {
+    animation-name: none !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+.mf-surface {
+  --mf-surface-strength: 0.42;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--mf-border-soft);
+  border-radius: var(--mf-radius-lg);
+  background: var(--mf-surface-2);
+  color: var(--mf-text);
+}
+
+.mf-root[data-mf-theme="dark"] .mf-surface {
+  --mf-card-border-dark: #0d0f12;
+  --mf-card-border-light: #2a2a2a;
+  border: 0;
+}
+
+.mf-surface .mf-card__corner-border {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mf-root[data-mf-theme="dark"] .mf-surface .mf-card__corner-border {
+  display: block;
+}
+
+.mf-surface .mf-card__corner-border path {
+  fill: none;
+  stroke-width: 1;
+  stroke-linecap: butt;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+}
+
+.mf-surface .mf-card__border-segment--dark {
+  stroke: var(--mf-card-border-dark);
+}
+
+.mf-surface .mf-card__border-segment--light {
+  stroke: var(--mf-card-border-light);
+}
+
+.mf-surface .mf-card__border-stop--dark {
+  stop-color: var(--mf-card-border-dark);
+}
+
+.mf-surface .mf-card__border-stop--light {
+  stop-color: var(--mf-card-border-light);
+}
+
+.mf-surface[data-intensity="medium"] {
+  --mf-surface-strength: 0.7;
+}
+
+.mf-surface[data-intensity="strong"] {
+  --mf-surface-strength: 1;
+}
+
+.mf-surface::before,
+.mf-surface::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  inset: 0;
+  pointer-events: none;
+}
+
+.mf-surface__content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.mf-surface[data-preset="raised"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 52%),
+    var(--mf-surface-2);
+}
+
+.mf-root[data-mf-theme="light"] .mf-surface[data-preset="raised"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.86), transparent 60%),
+    var(--mf-surface-2);
+}
+
+.mf-surface[data-preset="glass"] {
+  border-color: color-mix(in srgb, var(--mf-border) 82%, transparent);
+  background: color-mix(in srgb, var(--mf-surface-2) 80%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  -webkit-backdrop-filter: blur(16px) saturate(118%);
+  backdrop-filter: blur(16px) saturate(118%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mf-surface[data-preset="glass"] {
+    background: var(--mf-surface-2);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.mf-surface[data-preset="signal"]::before {
+  background-image:
+    radial-gradient(circle, var(--mf-border-strong) 0 0.75px, transparent 1px),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 11px,
+      color-mix(in srgb, var(--mf-text) 4%, transparent) 11px 12px
+    );
+  background-size:
+    18px 18px,
+    100% 12px;
+  mask-image: linear-gradient(to bottom, #000, transparent 42%);
+  opacity: calc(0.44 * var(--mf-surface-strength));
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 42%);
+}
+
+.mf-surface[data-preset="etched"]::before {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 9px,
+    color-mix(in srgb, var(--mf-text) 3.5%, transparent) 9px 10px
+  );
+  mask-image: radial-gradient(ellipse at 12% 0%, #000, transparent 72%);
+  opacity: calc(0.7 * var(--mf-surface-strength));
+  -webkit-mask-image: radial-gradient(ellipse at 12% 0%, #000, transparent 72%);
+}
+
+.mf-surface[data-preset="etched"]::after {
+  background: radial-gradient(
+    180px 110px at 12% 0%,
+    color-mix(in srgb, var(--mf-text) 7%, transparent),
+    transparent 76%
+  );
+  opacity: var(--mf-surface-strength);
+}
+
+.mf-surface[data-preset="spotlight"]::before {
+  background:
+    radial-gradient(
+      260px 210px at 8% 0%,
+      color-mix(in srgb, var(--mf-text) 9%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      220px 180px at 92% 100%,
+      color-mix(in srgb, var(--mf-accent) 8%, transparent),
+      transparent 76%
+    );
+  opacity: var(--mf-surface-strength);
+}
+
+.mf-surface[data-preset="matrix"]::before {
+  background-image:
+    linear-gradient(to right, var(--mf-border-soft) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mf-border-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image:
+    linear-gradient(to bottom, #000, transparent 34%),
+    linear-gradient(to right, #000, transparent 96%);
+  mask-composite: intersect;
+  opacity: calc(0.82 * var(--mf-surface-strength));
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000, transparent 34%),
+    linear-gradient(to right, #000, transparent 96%);
+  -webkit-mask-composite: source-in;
+}
+
+.mf-media-backdrop {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--mf-canvas);
+  color: var(--mf-text);
+}
+
+.mf-media-backdrop__media,
+.mf-media-backdrop__overlay,
+.mf-media-backdrop__fallback {
+  position: absolute;
+  inset: 0;
+}
+
+.mf-media-backdrop__media {
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.mf-media-backdrop__media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+}
+
+.mf-media-backdrop__fallback {
+  z-index: 0;
+  background:
+    var(--mf-backdrop-noise, none),
+    linear-gradient(135deg, var(--mf-surface-3), transparent 50%), var(--mf-canvas);
+}
+
+.mf-media-backdrop__overlay {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mf-media-backdrop[data-overlay="soft"] .mf-media-backdrop__overlay {
+  background: color-mix(in srgb, var(--mf-canvas) 22%, transparent);
+}
+
+.mf-media-backdrop[data-overlay="medium"] .mf-media-backdrop__overlay {
+  background: color-mix(in srgb, var(--mf-canvas) 42%, transparent);
+}
+
+.mf-media-backdrop[data-overlay="strong"] .mf-media-backdrop__overlay {
+  background: color-mix(in srgb, var(--mf-canvas) 66%, transparent);
+}
+
+.mf-media-backdrop[data-overlay="gradient"] .mf-media-backdrop__overlay {
+  background: linear-gradient(
+    112deg,
+    color-mix(in srgb, var(--mf-canvas) 82%, transparent) 0%,
+    color-mix(in srgb, var(--mf-canvas) 48%, transparent) 48%,
+    transparent 100%
+  );
+}
+
+.mf-media-backdrop__content {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+@media (forced-colors: active) {
+  .mf-backdrop {
+    display: none;
+  }
+
+  .mf-surface {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .mf-media-backdrop__media {
+    opacity: 0.12;
+  }
+
+  .mf-media-backdrop__overlay {
+    background: Canvas;
+  }
+
+  .mf-media-backdrop__content {
+    color: CanvasText;
+  }
+}

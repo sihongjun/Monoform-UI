@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+    <defs>
+      <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.55" stop-color="#f4f4f1"/>
+        <stop offset="1" stop-color="#dfe2df"/>
+      </linearGradient>
+      <linearGradient id="metal" x1="0.08" y1="0" x2="0.92" y2="1">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset="0.15" stop-color="#7a838d"/>
+        <stop offset="0.43" stop-color="#171b21"/>
+        <stop offset="0.68" stop-color="#aab0b5"/>
+        <stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <linearGradient id="refraction" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7bb7d9"/>
+        <stop offset="0.52" stop-color="#0073e5"/>
+        <stop offset="1" stop-color="#8d82a0"/>
+      </linearGradient>
+      <radialGradient id="light" cx="0.44" cy="0.34" r="0.52">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.94"/>
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="shadow"><feGaussianBlur stdDeviation="24"/></filter>
+
+    <pattern id="micro-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#151b22" stroke-opacity="0.035"/>
+    </pattern>
+    <mask id="grid-fade">
+      <rect width="1600" height="1000" fill="url(#grid-mask)"/>
+    </mask>
+    <radialGradient id="grid-mask" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0.2" stop-color="white" stop-opacity="0.9"/>
+      <stop offset="0.72" stop-color="white" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#paper)"/>
+    <rect width="1600" height="1000" fill="url(#micro-grid)" mask="url(#grid-fade)"/>
+    <ellipse cx="824" cy="390" rx="700" ry="520" fill="url(#light)"/>
+    <ellipse cx="826" cy="796" rx="500" ry="76" fill="#56616b" opacity="0.18" filter="url(#shadow)"/>
+    <g>
+      <path d="M430 798 556 236l548-96 146 548-550 158Z" fill="#56616b" opacity="0.15" transform="translate(18 24)" filter="url(#shadow)"/>
+      <path d="M430 798 556 236l548-96 146 548-550 158Z" fill="url(#metal)"/>
+      <path d="M676 804 786 286" stroke="url(#refraction)" stroke-width="76" opacity="0.56"/>
+      <path d="M920 750 1034 242" stroke="#ffffff" stroke-width="2" opacity="0.34"/>
+      <path d="M508 686 1098 500" stroke="#ffffff" stroke-width="1.2" opacity="0.2"/>
+      <path d="M738 890 888 70" stroke="#171b21" stroke-width="15" opacity="0.45"/>
+      <path d="M556 236l548-96 146 549" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2"/>
+      <path d="M1104 140l146 549-550 158" fill="none" stroke="#171b21" stroke-opacity="0.42" stroke-width="2"/>
+    </g>
+    <g transform="translate(120 152)" fill="none" stroke="#151b22" stroke-opacity="0.2">
+      <circle r="27"/><circle r="4" fill="#0073e5" stroke="none"/><path d="M46 0h132"/>
+    </g>
+    <g transform="translate(1320 728)" fill="none" stroke="#151b22" stroke-opacity="0.15">
+      <path d="M-122 0h172M0-122v172"/><circle r="8" fill="#0073e5" stroke="none"/>
+    </g>
+  </svg>

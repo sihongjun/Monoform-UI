@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#0d0f12"/>
+        <stop offset="0.48" stop-color="#191b1f"/>
+        <stop offset="1" stop-color="#0d0f12"/>
+      </linearGradient>
+      <radialGradient id="fog-a">
+        <stop offset="0" stop-color="#f5f7f9" stop-opacity="0.16"/>
+        <stop offset="1" stop-color="#f5f7f9" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="fog-b">
+        <stop offset="0" stop-color="#55cfff" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#55cfff" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f5f7f9" stop-opacity="0"/>
+        <stop offset="0.46" stop-color="#f5f7f9" stop-opacity="0.12"/>
+        <stop offset="0.52" stop-color="#8ee6ff" stop-opacity="0.1"/>
+        <stop offset="1" stop-color="#f5f7f9" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="fog-blur"><feGaussianBlur stdDeviation="46"/></filter>
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="7"/>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncA type="table" tableValues="0 0.055"/></feComponentTransfer>
+      </filter>
+
+    <pattern id="micro-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#d9e0e6" stroke-opacity="0.045"/>
+    </pattern>
+    <mask id="grid-fade">
+      <rect width="1600" height="1000" fill="url(#grid-mask)"/>
+    </mask>
+    <radialGradient id="grid-mask" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0.2" stop-color="white" stop-opacity="0.9"/>
+      <stop offset="0.72" stop-color="white" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#bg)"/>
+    <ellipse cx="430" cy="270" rx="520" ry="390" fill="url(#fog-a)" filter="url(#fog-blur)"/>
+    <ellipse cx="1210" cy="750" rx="560" ry="430" fill="url(#fog-b)" filter="url(#fog-blur)"/>
+    <rect width="1600" height="1000" fill="url(#micro-grid)" mask="url(#grid-fade)" opacity="0.7"/>
+    <path d="M-90 832 614 66l346 228L256 1060Z" fill="url(#glass)" opacity="0.62"/>
+    <path d="M1120-40 1670 292 1288 922 750 584Z" fill="url(#glass)" opacity="0.34"/>
+    <path d="M216 790 1434 214" stroke="#f5f7f9" stroke-opacity="0.15" stroke-width="1"/>
+    <circle cx="800" cy="500" r="180" fill="none" stroke="#d9e0e6" stroke-opacity="0.08"/>
+    <rect width="1600" height="1000" filter="url(#noise)" opacity="0.62"/>
+  </svg>

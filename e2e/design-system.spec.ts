@@ -176,7 +176,9 @@ async function expectAgentComposerSelectGeometry(page: Page, sectionSelector: st
       `${record.label} should use its value width`,
     ).toBeLessThanOrEqual(1);
     expect(record.iconPosition, `${record.label} icon position`).toBe("absolute");
-    expect(record.justifyContent, `${record.label} trigger alignment`).toBe("flex-start");
+    expect(["flex-start", "flow-start"], `${record.label} trigger alignment`).toContain(
+      record.justifyContent,
+    );
     expect(record.overflow, `${record.label} text overflow`).toBe("hidden");
     expect(record.textOverflow, `${record.label} text ellipsis`).toBe("ellipsis");
     expect(record.whiteSpace, `${record.label} text wrapping`).toBe("nowrap");

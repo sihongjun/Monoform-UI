@@ -294,7 +294,12 @@ test("brand color schemes update semantic accent tokens", async ({
     await root.evaluate((element) =>
       getComputedStyle(element).getPropertyValue("--mf-button").trim(),
     ),
-  ).toBe("#ff5500");
+  ).toBe("#c23b00");
+  expect(
+    await root.evaluate((element) =>
+      getComputedStyle(element).getPropertyValue("--mf-button-text").trim(),
+    ),
+  ).toBe("#ffffff");
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(

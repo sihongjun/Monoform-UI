@@ -20,6 +20,9 @@
   --mf-brand: #ff5500;
   --mf-brand-hover: #ff742e;
   --mf-brand-contrast: #190700;
+  --mf-brand-solid: #c23b00;
+  --mf-brand-solid-hover: #a83300;
+  --mf-brand-solid-contrast: #ffffff;
   --mf-brand-bg: color-mix(in srgb, var(--mf-brand) 14%, transparent);
   --mf-accent: var(--mf-brand);
   --mf-accent-text: var(--mf-brand);
@@ -27,8 +30,8 @@
   --mf-accent-contrast: var(--mf-brand-contrast);
   --mf-chip-bg: rgba(255, 255, 255, 0.07);
   --mf-chip-hover: rgba(255, 255, 255, 0.11);
-  --mf-button: var(--mf-brand);
-  --mf-button-text: var(--mf-brand-contrast);
+  --mf-button: var(--mf-brand-solid);
+  --mf-button-text: var(--mf-brand-solid-contrast);
   --mf-red: #ff8d8d;
   --mf-red-bg: rgba(255, 99, 99, 0.11);
   --mf-green: #72d8aa;
@@ -127,8 +130,8 @@
   --mf-accent-bg: var(--mf-brand-bg);
   --mf-chip-bg: rgba(0, 0, 0, 0.045);
   --mf-chip-hover: rgba(0, 0, 0, 0.075);
-  --mf-button: var(--mf-brand);
-  --mf-button-text: var(--mf-brand-contrast);
+  --mf-button: var(--mf-brand-solid);
+  --mf-button-text: var(--mf-brand-solid-contrast);
   --mf-red: #c43226;
   --mf-red-bg: rgba(196, 50, 38, 0.07);
   --mf-green: #18794e;
@@ -146,24 +149,32 @@
   --mf-brand: #4d7cff;
   --mf-brand-hover: #7598ff;
   --mf-brand-contrast: #06122e;
+  --mf-brand-solid: #1f4fd7;
+  --mf-brand-solid-hover: #1a43b5;
 }
 
 .mf-root[data-mf-color-scheme="jade"] {
   --mf-brand: #2ecfab;
   --mf-brand-hover: #56dfc0;
   --mf-brand-contrast: #031713;
+  --mf-brand-solid: #087f6d;
+  --mf-brand-solid-hover: #076c5d;
 }
 
 .mf-root[data-mf-color-scheme="magenta"] {
   --mf-brand: #f05b9d;
   --mf-brand-hover: #ff7db3;
   --mf-brand-contrast: #22040f;
+  --mf-brand-solid: #a5245b;
+  --mf-brand-solid-hover: #8d1f4e;
 }
 
 .mf-root[data-mf-color-scheme="olive"] {
   --mf-brand: #b8cf4a;
   --mf-brand-hover: #cbe066;
   --mf-brand-contrast: #111500;
+  --mf-brand-solid: #5f720c;
+  --mf-brand-solid-hover: #526208;
 }
 
 .mf-root[data-mf-theme="light"][data-mf-color-scheme="ember"] {
@@ -655,7 +666,7 @@
 }
 
 .mf-button--primary:hover:not(:disabled) {
-  background: var(--mf-brand-hover);
+  background: var(--mf-brand-solid-hover);
 }
 
 .mf-button--secondary {

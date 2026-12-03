@@ -53,6 +53,7 @@ import {
   WandSparkles,
 } from "lucide-react";
 import { PageRecipeFrame } from "./PageRecipeFrame";
+import { docsAsset } from "./docs-asset";
 
 const modelOptions = [
   {
@@ -526,7 +527,7 @@ function CreationStudioRecipe() {
             items={[
               {
                 id: "orbit",
-                src: "/image-orbit.svg",
+                src: docsAsset("image-orbit.svg"),
                 alt: "银色智能体环绕结构概念图",
                 title: "研究结构 / 01",
                 meta: "16:9 · 2K",
@@ -534,7 +535,7 @@ function CreationStudioRecipe() {
               },
               {
                 id: "structure",
-                src: "/image-structure.svg",
+                src: docsAsset("image-structure.svg"),
                 alt: "银色智能体分层结构概念图",
                 title: "研究结构 / 02",
                 meta: "16:9 · 2K",

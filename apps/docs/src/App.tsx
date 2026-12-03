@@ -187,6 +187,7 @@ import {
 } from "./component-docs/contracts";
 import { AIWorkspaceRecipes } from "./AIWorkspaceRecipes";
 import { SaaSWorkspaceRecipes } from "./SaaSWorkspaceRecipes";
+import { docsAsset } from "./docs-asset";
 import {
   ArrowRight,
   Blocks,
@@ -629,7 +630,7 @@ const gridSavedViewState: Record<string, DataGridState> = {
 const mediaCollectionItems = [
   {
     id: "workspace",
-    src: "/media-backdrop-product.webp",
+    src: docsAsset("media-backdrop-product.webp"),
     alt: "Monoform 产品工作区",
     title: "运营工作区",
     description: "组件目录与三栏应用外壳",
@@ -638,7 +639,7 @@ const mediaCollectionItems = [
   },
   {
     id: "orbit",
-    src: "/image-orbit.svg",
+    src: docsAsset("image-orbit.svg"),
     alt: "轨道式智能体视觉",
     title: "轨道智能体",
     description: "适合展示运行状态和搜索动效",
@@ -647,7 +648,7 @@ const mediaCollectionItems = [
   },
   {
     id: "structure",
-    src: "/image-structure.svg",
+    src: docsAsset("image-structure.svg"),
     alt: "系统结构视觉",
     title: "系统结构",
     description: "用于表达工作流和工具链路",
@@ -655,7 +656,7 @@ const mediaCollectionItems = [
   },
   {
     id: "workspace-wide",
-    src: "/media-backdrop-product.webp",
+    src: docsAsset("media-backdrop-product.webp"),
     alt: "产品工作区宽幅预览",
     title: "发布预览",
     description: "沿用真实产品截图作为素材来源",
@@ -663,7 +664,7 @@ const mediaCollectionItems = [
   },
   {
     id: "orbit-detail",
-    src: "/image-orbit.svg",
+    src: docsAsset("image-orbit.svg"),
     alt: "轨道智能体细节",
     title: "运行状态细节",
     description: "瀑布流根据真实卡片高度分配",
@@ -1412,6 +1413,7 @@ export function App() {
                 </CardContent>
               </Card>
             </Grid>
+
           </section>
 
           <section className="demo-section" id="typography">
@@ -3669,7 +3671,10 @@ export function App() {
                     <ImageGeneration
                       ref={imageGenerationRef}
                       preset={imagePreset}
-                      images={["/image-orbit.svg", "/image-structure.svg"]}
+                      images={[
+                        docsAsset("image-orbit.svg"),
+                        docsAsset("image-structure.svg"),
+                      ]}
                       pixelScale={imagePreset === "pixels-organic" ? 2 : 1.8}
                       strength={0.96}
                       respectReducedMotion={false}
@@ -3681,8 +3686,8 @@ export function App() {
                         <img
                           src={
                             imagePreset === "pixels-mechanic"
-                              ? "/image-structure.svg"
-                              : "/image-orbit.svg"
+                              ? docsAsset("image-structure.svg")
+                              : docsAsset("image-orbit.svg")
                           }
                           alt={
                             imagePreset === "pixels-mechanic"

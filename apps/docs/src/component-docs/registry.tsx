@@ -130,6 +130,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { docsAsset } from "../docs-asset";
 
 export type PreviewState = "default" | "disabled" | "loading" | "error" | "empty";
 
@@ -1290,7 +1291,7 @@ export const componentDocRegistry: Record<string, ComponentDocSpec> = {
     },
     render: () => (
       <MediaBackdrop
-        src="/media-backdrop-product.webp"
+        src={docsAsset("media-backdrop-product.webp")}
         overlay="strong"
         priority
         className="demo-doc-media-preview"
@@ -2727,7 +2728,7 @@ export const componentDocRegistry: Record<string, ComponentDocSpec> = {
             : [
                 {
                   id: "product",
-                  src: "/media-backdrop-product.webp",
+                  src: docsAsset("media-backdrop-product.webp"),
                   alt: "产品工作区截图",
                   title: "产品工作区",
                   description: "运行概览与导航层级",
@@ -2735,7 +2736,7 @@ export const componentDocRegistry: Record<string, ComponentDocSpec> = {
                 },
                 {
                   id: "orbit",
-                  src: "/image-orbit.svg",
+                  src: docsAsset("image-orbit.svg"),
                   alt: "轨道视觉素材",
                   title: "轨道视觉",
                   description: "品牌展示素材",
@@ -2743,7 +2744,7 @@ export const componentDocRegistry: Record<string, ComponentDocSpec> = {
                 },
                 {
                   id: "structure",
-                  src: "/image-structure.svg",
+                  src: docsAsset("image-structure.svg"),
                   alt: "结构视觉素材",
                   title: "结构视觉",
                   description: "系统结构示意",

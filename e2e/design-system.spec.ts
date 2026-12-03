@@ -209,6 +209,10 @@ test("design-system control geometry survives theme and density switches", async
   await expect(page.locator(".demo-header__actions")).toBeVisible();
 
   await expect(findControlRowMismatches(page)).resolves.toEqual([]);
+  const sidebarSearchRadius = await page
+    .locator(".demo-search .mf-search__input")
+    .evaluate((search) => getComputedStyle(search).borderTopLeftRadius);
+  expect(sidebarSearchRadius).toBe("0px");
   const headerGeometry = await page
     .locator(".demo-header__actions > .mf-segmented")
     .evaluateAll((controls) =>

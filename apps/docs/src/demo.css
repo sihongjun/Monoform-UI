@@ -177,6 +177,8 @@ textarea {
 .demo-search .mf-search__input {
   padding-right: 48px;
   border-color: transparent;
+  /* component-exception: the documentation sidebar search uses square corners. */
+  border-radius: 0;
   background: var(--mf-surface-3);
 }
 

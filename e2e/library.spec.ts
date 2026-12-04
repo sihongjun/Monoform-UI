@@ -132,7 +132,7 @@ test("controls sharing a horizontal row keep one outer height", async ({
 
   await expect(findMismatches()).resolves.toEqual([]);
   const headerGeometry = await page
-    .locator(".demo-header__actions > *")
+    .locator(".demo-header__actions > .mf-segmented")
     .evaluateAll((controls) =>
       controls.map((control) => ({
         outerHeight: control.getBoundingClientRect().height,
@@ -144,6 +144,14 @@ test("controls sharing a horizontal row keep one outer height", async ({
   expect(new Set(headerGeometry.map(({ outerHeight }) => outerHeight)).size).toBe(1);
   expect(headerGeometry.every(({ itemHeights }) => itemHeights.length > 0)).toBe(true);
   expect(new Set(headerGeometry.flatMap(({ itemHeights }) => itemHeights)).size).toBe(1);
+  const headerControlHeights = await page
+    .locator(
+      ".demo-header__actions > .mf-segmented, .demo-header__actions > .mf-select__trigger",
+    )
+    .evaluateAll((controls) =>
+      controls.map((control) => control.getBoundingClientRect().height),
+    );
+  expect(new Set(headerControlHeights.map(Math.round)).size).toBe(1);
   await page
     .getByRole("group", { name: "组件密度" })
     .getByRole("button", { name: "紧凑" })
@@ -357,9 +365,11 @@ test("ordinary cards and data surfaces stay image-free and low noise", async ({
 
 test("dual navigation uses the approved widths and tonal hierarchy", async ({
   page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "Double navigation metrics run on Chromium");
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Desktop double-navigation metrics run on Chromium",
+  );
   await page.goto("/#component/PrimaryNavigation");
   const shell = page.locator(".demo-doc-dual-nav .mf-app-shell");
   await expect(shell).toBeVisible();
@@ -428,9 +438,11 @@ test("dual navigation keeps the rail and opens a contained secondary drawer", as
 
 test("documentation retains both classic and rail navigation layouts", async ({
   page,
-  browserName,
-}) => {
-  test.skip(browserName !== "chromium", "Layout documentation audit runs on Chromium");
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name !== "chromium",
+    "Desktop shell documentation audit runs on Chromium",
+  );
   await page.goto("/#patterns");
 
   const classic = page.locator(".demo-shell-preview--classic");

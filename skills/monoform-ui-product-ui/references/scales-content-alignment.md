@@ -84,6 +84,13 @@ Use one control-size ladder:
 All controls in a horizontal row must use the same computed outer height and
 centerline. Do not mix hard-coded adjacent heights.
 
+On narrow screens, a multi-option `SegmentedControl` keeps one row and scrolls
+locally. Never place it in a fixed-height multi-row grid that reduces an option
+below the 24px touch-target minimum.
+
+Keyboard users must be able to focus and scroll horizontally overflowing code,
+preformatted text, tables and equivalent data regions.
+
 ## Content Economy
 
 Optimization, polish, redesign and page-refactor requests are structural and

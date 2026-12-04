@@ -70,6 +70,8 @@ This is a hard layout contract, not a visual preference.
 - Decorative `Badge`, `Tag`, status text or secondary metadata may be smaller only when they are not the primary interactive surface. They must still align to the row center.
 - Verify computed `getBoundingClientRect().height` at desktop and mobile widths, in comfortable and compact density, and in both light and dark themes. Visual inspection alone is not sufficient.
 - For adjacent segmented controls, verify both the outer track and the inner item height. Outer-only equality does not pass visual review when the highlighted item is visibly shorter than its neighbor.
+- On narrow screens, multi-option `SegmentedControl` instances MUST remain a single row with local horizontal overflow. Do not wrap them into a fixed-height grid that compresses individual targets below 24px.
+- Any horizontally scrollable table, preformatted code block or equivalent data region MUST expose a keyboard-focusable, accessibly named region.
 
 ## Component Documentation Contract
 

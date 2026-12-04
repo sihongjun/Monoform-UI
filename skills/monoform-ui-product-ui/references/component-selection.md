@@ -21,6 +21,10 @@ Adjacent mode switches must also look structurally equivalent. Prefer the same c
 
 Agent Composer command strips have a second hard rule: compact single-value `Select` triggers MUST be content-sized from the selected label, fixed padding and reserved icon space. The chevron must not participate in the flex flow or push the label into flexible empty space. Keep this behavior local to `AgentInput`; ordinary form selects remain full width.
 
+Compact `SegmentedControl` instances remain one row with local horizontal overflow. Do not turn them into a fixed-height multi-row grid where individual targets fall below 24px.
+
+Horizontally scrollable tables, code blocks and equivalent regions must be keyboard-focusable and accessibly named.
+
 Bare filter `Select` defaults to `width="auto"` so controls remain in a horizontal scan line. `Select` inside `Field` automatically becomes full width. Full-width selection is for form fields and deliberate structured grid columns, not for a stack of filter dropdowns.
 
 ## Selection Matrix

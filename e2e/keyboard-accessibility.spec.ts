@@ -16,9 +16,11 @@ test.describe("keyboard and screen-reader semantics", () => {
 
   test("command palette keeps combobox focus and restores the trigger", async ({
     page,
-    browserName,
-  }) => {
-    test.skip(browserName !== "chromium", "Focus audits run on Chromium");
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name !== "chromium",
+      "Command palette focus audit runs on desktop Chromium",
+    );
     await page.goto("/#patterns");
 
     const trigger = page.locator(".demo-mini-header .mf-command-trigger");

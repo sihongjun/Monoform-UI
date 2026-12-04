@@ -2,7 +2,7 @@
 
 Monochrome React components for data-rich enterprise workflows and AI-native products.
 
-Version `0.2.0-beta.1` exposes a Chinese-first component surface across themes, layout, actions, forms, overlays, navigation, feedback, data and AI. Stable, Beta and Experimental maturity is published through `@monoform-ui/react/catalog`.
+Version `0.2.0-beta.2` exposes a Chinese-first component surface across themes, layout, actions, forms, overlays, navigation, feedback, data and AI. Stable, Beta and Experimental maturity is published through `@monoform-ui/react/catalog`.
 
 ## Install
 

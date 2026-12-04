@@ -37,7 +37,11 @@ test("AI component pages expose authored contracts instead of stub metadata", as
 
 test("catalog search matches component definitions and usage keywords", async ({
   page,
-}) => {
+}, testInfo) => {
+  test.skip(
+    testInfo.project.name === "mobile-chromium",
+    "The documentation search lives in the desktop sidebar",
+  );
   await page.goto("/#catalog");
   await expect(
     page.getByRole("heading", { name: "先理解分类，再选择组件" }),

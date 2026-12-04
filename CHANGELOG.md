@@ -2,6 +2,21 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/).
 
+## 0.2.0-beta.2
+
+### Fixed
+
+- Keep mobile Agent Composer segmented options on one keyboard-scrollable row so
+  every touch target preserves the full control height.
+- Add keyboard-focusable regions for horizontally scrollable Table, documentation
+  code and documentation contract tables.
+- Align the documentation navigation order with the rendered SaaS and effects
+  sections.
+- Refresh visual baselines for the semantic typography and spacing changes.
+- Update release browser gates to distinguish desktop-only navigation controls
+  from mobile layout contracts and to ignore visually hidden button labels when
+  measuring icon alignment.
+
 ## 0.2.0-beta.1
 
 ### Added

@@ -3750,13 +3750,10 @@ textarea {
 
   .demo-agent-beam-control .mf-segmented {
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
+    overflow-x: auto;
   }
 
   .demo-agent-beam-control .mf-segmented__item {
-    flex: 1 1 auto;
     white-space: nowrap;
   }
 

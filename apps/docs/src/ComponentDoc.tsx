@@ -462,7 +462,12 @@ export function ComponentDoc({ name }: { name: string }) {
         <div className="demo-doc-grid">
           <Card>
             <h2>导入</h2>
-            <pre>
+            <pre
+              role="region"
+              aria-label="导入示例"
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable code samples need keyboard access.
+              tabIndex={0}
+            >
               <code>{`import { ${component.name} } from "${entry}";`}</code>
             </pre>
             <p>
@@ -581,7 +586,13 @@ export function ComponentDoc({ name }: { name: string }) {
                 </div>
                 <p>完整 TypeScript 类型由发布包声明文件提供。</p>
               </div>
-              <div className="demo-doc-table-wrap">
+              <div
+                className="demo-doc-table-wrap"
+                role="region"
+                aria-label="组件行为契约"
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable contract tables need keyboard access.
+                tabIndex={0}
+              >
                 {/* component-exception: documentation API reference table is semantic reference content. */}
                 <table>
                   <thead>
@@ -618,7 +629,13 @@ export function ComponentDoc({ name }: { name: string }) {
                 </div>
                 <p>显式 aria-label、可见标签与错误说明始终优先。</p>
               </div>
-              <div className="demo-doc-table-wrap">
+              <div
+                className="demo-doc-table-wrap"
+                role="region"
+                aria-label="组件 API"
+                // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable API tables need keyboard access.
+                tabIndex={0}
+              >
                 {/* component-exception: documentation keyboard contract table is semantic reference content. */}
                 <table>
                   <thead>

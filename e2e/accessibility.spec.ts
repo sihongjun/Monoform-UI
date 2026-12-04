@@ -63,7 +63,13 @@ test.describe("WCAG 2.2 AA browser checks", () => {
     }
   });
 
-  test("all brand color schemes pass Axe in light and dark modes", async ({ page }) => {
+  test("all brand color schemes pass Axe in light and dark modes", async ({
+    page,
+  }, testInfo) => {
+    test.skip(
+      testInfo.project.name === "mobile-chromium",
+      "The global color-scheme selector lives in the desktop header",
+    );
     test.setTimeout(5 * 60_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");

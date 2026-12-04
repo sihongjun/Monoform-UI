@@ -770,17 +770,17 @@ const sidebarGroups: NavMenuGroup[] = [
     ],
   },
   {
+    id: "saas",
+    label: "SaaS 页面",
+    items: [{ id: "saas-recipes", label: "SaaS 页面配方", href: "#saas-recipes" }],
+  },
+  {
     id: "effects",
     label: "视觉动效",
     items: [
       { id: "motion-effects", label: "动态效果", href: "#motion-effects" },
       { id: "image-effects", label: "图像效果", href: "#image-effects" },
     ],
-  },
-  {
-    id: "saas",
-    label: "SaaS 页面",
-    items: [{ id: "saas-recipes", label: "SaaS 页面配方", href: "#saas-recipes" }],
   },
   {
     id: "patterns",

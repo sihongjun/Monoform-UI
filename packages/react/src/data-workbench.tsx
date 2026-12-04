@@ -688,6 +688,10 @@ export function Table<T>({
   const { messages } = useLocale();
   const rowAriaLabel = (row: T, rowIndex: number) =>
     getRowAriaLabel?.(row, rowIndex) ?? messages.dataWorkbench.rowAction(rowIndex + 1);
+  const tableRegionLabel =
+    typeof props["aria-label"] === "string"
+      ? props["aria-label"]
+      : messages.dataGrid.dataTable;
   const activateRow = (row: T) => onRowClick?.(row);
   const handleRowClick = (event: MouseEvent<HTMLTableRowElement>, row: T) => {
     const target = event.target;
@@ -700,7 +704,13 @@ export function Table<T>({
     activateRow(row);
   };
   return (
-    <div className={cn("mf-table-wrap", className)}>
+    <div
+      className={cn("mf-table-wrap", className)}
+      role="region"
+      aria-label={tableRegionLabel}
+      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- Scrollable table regions need keyboard access.
+      tabIndex={0}
+    >
       <table className="mf-table" {...props}>
         {caption ? <caption>{caption}</caption> : null}
         <thead>

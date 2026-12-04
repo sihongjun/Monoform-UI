@@ -4,6 +4,10 @@ async function expectFormControlAlignment(page: Page) {
   const metrics = await page.evaluate(() => {
     const center = (rect: DOMRect) => (rect.top + rect.bottom) / 2;
     const textCenter = (element: Element) => {
+      const elementRect = element.getBoundingClientRect();
+      if (elementRect.width > 0 && elementRect.height > 0) {
+        return center(elementRect);
+      }
       const range = document.createRange();
       range.selectNodeContents(element);
       return center(range.getBoundingClientRect());
@@ -53,7 +57,14 @@ async function expectFormControlAlignment(page: Page) {
     document.querySelectorAll(".mf-button").forEach((root, index) => {
       const icon = root.querySelector(":scope > svg");
       const label = root.querySelector(".mf-button__label");
-      if (icon && label?.textContent?.trim()) {
+      const labelRect = label?.getBoundingClientRect();
+      if (
+        icon &&
+        label?.textContent?.trim() &&
+        labelRect &&
+        labelRect.width > 0 &&
+        labelRect.height > 0
+      ) {
         records.push({
           name: `Button ${index}`,
           delta: center(icon.getBoundingClientRect()) - textCenter(label),

@@ -190,6 +190,103 @@ test("form control icon and text centers stay aligned", async ({ page }) => {
   await expectFormControlAlignment(page);
 });
 
+test("peer modules align shared horizontal and vertical landmarks", async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto("/");
+
+  const metrics = await page.evaluate(() => {
+    const root = document.createElement("div");
+    root.className = "mf-root alignment-fixture";
+    root.dataset.mfTheme = "dark";
+    root.dataset.mfDensity = "comfortable";
+    root.innerHTML = `
+      <div class="alignment-grid">
+        <section class="mf-card alignment-card">
+          <div class="mf-card__header">
+            <div>
+              <h3 class="mf-card__title">Alpha</h3>
+            </div>
+          </div>
+          <div class="mf-card__content alignment-content">
+            <div>Left primary</div>
+            <div class="alignment-divider">Left secondary</div>
+          </div>
+          <div class="mf-card__footer">Footer</div>
+        </section>
+        <section class="mf-card alignment-card">
+          <div class="mf-card__header">
+            <div>
+              <h3 class="mf-card__title">Beta</h3>
+              <p class="mf-card__description">Longer required context.</p>
+            </div>
+          </div>
+          <div class="mf-card__content alignment-content">
+            <div>Right primary</div>
+            <div class="alignment-divider">Right secondary</div>
+          </div>
+          <div class="mf-card__footer">Footer</div>
+        </section>
+      </div>
+    `;
+    const style = document.createElement("style");
+    style.textContent = `
+      .alignment-fixture { padding: 24px; }
+      .alignment-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 16px;
+      }
+      .alignment-card {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+      }
+      .alignment-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border-top: 1px solid var(--mf-border-soft);
+      }
+      .alignment-divider {
+        padding-left: 12px;
+        border-left: 1px solid var(--mf-border-soft);
+      }
+    `;
+    root.append(style);
+    document.body.append(root);
+
+    const cards = [...root.querySelectorAll<HTMLElement>(".alignment-card")];
+    const contentLines = cards.map(
+      (card) => card.querySelector(".alignment-content")!.getBoundingClientRect().top,
+    );
+    const dividerOffsets = cards.map((card) => {
+      const cardRect = card.getBoundingClientRect();
+      const dividerRect = card
+        .querySelector(".alignment-divider")!
+        .getBoundingClientRect();
+      return dividerRect.left - cardRect.left;
+    });
+    const footerLines = cards.map(
+      (card) => card.querySelector(".mf-card__footer")!.getBoundingClientRect().top,
+    );
+    root.remove();
+    style.remove();
+
+    return { contentLines, dividerOffsets, footerLines };
+  });
+
+  expect(Math.abs(metrics.contentLines[0] - metrics.contentLines[1])).toBeLessThanOrEqual(
+    1,
+  );
+  expect(
+    Math.abs(metrics.dividerOffsets[0] - metrics.dividerOffsets[1]),
+  ).toBeLessThanOrEqual(1);
+  expect(Math.abs(metrics.footerLines[0] - metrics.footerLines[1])).toBeLessThanOrEqual(
+    1,
+  );
+});
+
 test("sticky documentation chrome does not overflow responsive viewports", async ({
   page,
 }) => {

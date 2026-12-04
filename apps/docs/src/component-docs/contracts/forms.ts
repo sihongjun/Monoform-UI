@@ -177,7 +177,8 @@ export const formComponentContracts: ComponentDocContract[] = [
     },
     visual: {
       sizes: ["sm", "md", "lg"],
-      density: "控件继承密度，字段间距保持一致。",
+      density:
+        "标签与控件使用 8px 间距，控件与帮助或错误使用 4px 间距，字段之间使用 16px 舒适间距或 12px 紧凑间距。",
       responsive: "标签和错误自然换行，不遮挡控件。",
     },
     related: ["Input", "Select", "Checkbox", "Switch"],

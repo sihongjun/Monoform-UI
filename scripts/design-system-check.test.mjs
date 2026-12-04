@@ -40,3 +40,33 @@ export function Violation() {
     fs.rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test("rejects unsolicited starter copy", () => {
+  const directory = fs.mkdtempSync(path.join(root, "starters", ".content-economy-test-"));
+  const fixture = path.join(directory, "violation.tsx");
+  fs.writeFileSync(
+    fixture,
+    `import { CardDescription, PageHeader } from "@monoform-ui/react";
+export function Violation() {
+  return (
+    <>
+      <PageHeader title="Workspace" description="Manage the workspace." />
+      <CardDescription>Supports team collaboration.</CardDescription>
+    </>
+  );
+}
+`,
+  );
+
+  try {
+    const result = spawnSync(
+      process.execPath,
+      [checker, "--strict", "--target", directory],
+      { cwd: root, encoding: "utf8" },
+    );
+    assert.notEqual(result.status, 0);
+    assert.match(result.stdout, /Unsolicited product copy/);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+});

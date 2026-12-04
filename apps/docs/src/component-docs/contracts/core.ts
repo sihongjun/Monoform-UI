@@ -102,14 +102,20 @@ export const coreComponentContracts: ComponentDocContract[] = [
       focus: "不自动聚焦，内部交互保持原有焦点顺序。",
     },
     content: {
-      labels: ["标题说明任务边界，避免只写分类名。"],
+      labels: [
+        "标题说明任务边界，避免只写分类名。",
+        "标题已表达用途时，不自动增加重复含义的 CardDescription。",
+        "说明文案只用于风险、限制、权限、错误或不可逆后果。",
+      ],
       empty: "空状态放在 CardContent 内并使用 EmptyState。",
       localization: "文案由页面业务内容提供。",
     },
     visual: {
       sizes: ["md"],
-      density: "继承当前密度。",
-      responsive: "不嵌套 Card；移动端通过布局和间距适配。",
+      density:
+        "舒适模式使用 24px 面板内边距、8px 标题描述间距和 16px 标题组到内容间距；紧凑模式使用 20px 内边距和 12px 块间距。",
+      responsive:
+        "不嵌套 Card；并排 Card 应共享布局轨道，同语义标题、内容起点和分隔线误差不超过 1px。",
     },
     related: ["Surface", "PageHeader"],
     keywords: ["card", "panel", "container", "卡片", "面板"],
@@ -147,7 +153,8 @@ export const coreComponentContracts: ComponentDocContract[] = [
     },
     visual: {
       sizes: ["sm", "md", "lg", "full"],
-      density: "继承当前密度。",
+      density:
+        "内容内边距使用 panel-inset；标题与描述使用 8px，描述到主体使用 16px，Footer 与主体使用 24px。",
       responsive: "移动端限制宽度和视口高度，内容可滚动。",
     },
     related: ["AlertDialog", "Drawer", "Popover"],
@@ -242,8 +249,10 @@ export const coreComponentContracts: ComponentDocContract[] = [
     },
     visual: {
       sizes: ["md"],
-      density: "继承当前密度。",
-      responsive: "窄屏使用移动端卡片或详情视图，不横向挤压关键操作。",
+      density:
+        "Header 固定 36px；数据行舒适模式 40px、紧凑模式 36px；工具栏内部使用 8px，数据区保持全宽分隔线。",
+      responsive:
+        "窄屏使用移动端卡片或详情视图，不横向挤压关键操作；并排数据模块的分隔线必须由共享布局轨道对齐。",
     },
     related: ["Table", "FilterBuilder", "ColumnSettings", "SavedViews", "Pagination"],
     keywords: [

@@ -7,6 +7,7 @@
   ],
   "strict": true,
   "allowComponentExceptions": true,
+  "contentEconomyRoots": ["starters/"],
   "enforceProtectedPaths": false,
   "protectedPaths": [
     "packages/react/src/styles.css",

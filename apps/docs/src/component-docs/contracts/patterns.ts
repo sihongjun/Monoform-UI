@@ -48,6 +48,18 @@ export const patternComponentContracts: ComponentDocContract[] = [
       focus: "标题不自动聚焦，操作按 DOM 顺序进入焦点。",
     },
     related: ["PageBreadcrumb", "AppShell"],
+    content: {
+      labels: [
+        "标题承担页面上下文，说明文字不是默认槽位。",
+        "只有标题存在业务歧义或需要说明风险、权限、限制时才提供 description。",
+      ],
+      localization: "标题、说明、状态和操作文案由产品提供。",
+    },
+    visual: {
+      density: "面包屑、标题区和描述使用 16/8px 语义间距；紧凑模式使用 12/8px。",
+      responsive:
+        "操作在窄屏换行；PageHeader 与首个内容区块保持 32px 标准间距或 24px 紧凑间距。",
+    },
     keywords: ["page header", "title", "status", "页面头部", "标题"],
     exampleIds: ["page-header-default"],
   },

@@ -118,7 +118,6 @@ export function App() {
               />
             }
             title="运行概览"
-            description="监控关键指标、运行成功率和最近活动。"
             status={<Badge tone="success">系统正常</Badge>}
             actions={
               <Button

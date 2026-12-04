@@ -116,6 +116,21 @@ function hasException(sourceText, sourceFile, node) {
   return sourceText.slice(contextStart, nodeStart).includes("component-exception:");
 }
 
+function hasCopyApproval(sourceText, sourceFile, node) {
+  const nodeStart = node.getStart(sourceFile);
+  const contextStart = Math.max(0, nodeStart - 240);
+  return sourceText.slice(contextStart, nodeStart).includes("copy-approved:");
+}
+
+function isContentEconomyFile(file) {
+  const relative = path.relative(root, file).split(path.sep).join("/");
+  return policy.contentEconomyRoots.some((sourceRoot) =>
+    sourceRoot.endsWith("/")
+      ? relative.startsWith(sourceRoot)
+      : relative === sourceRoot || relative.startsWith(`${sourceRoot}/`),
+  );
+}
+
 function isForbiddenUtilityClass(token) {
   return [
     /^bg-gradient(?:-|$)/,
@@ -181,6 +196,29 @@ for (const file of filesToScan) {
 
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const tagName = ts.isIdentifier(node.tagName) ? node.tagName.text : null;
+      if (
+        tagName &&
+        isContentEconomyFile(file) &&
+        !hasCopyApproval(sourceText, sourceFile, node)
+      ) {
+        const hasDescriptionAttribute = node.attributes.properties.some(
+          (attribute) =>
+            ts.isJsxAttribute(attribute) &&
+            attribute.name.getText(sourceFile) === "description",
+        );
+        if (
+          tagName === "CardDescription" ||
+          (tagName === "PageHeader" && hasDescriptionAttribute)
+        ) {
+          record(
+            file,
+            sourceFile,
+            node,
+            "Unsolicited product copy is not allowed. Remove duplicate explanatory text or add a specific copy-approved comment.",
+            "error",
+          );
+        }
+      }
       if (tagName && !hasException(sourceText, sourceFile, node)) {
         if (bannedElements.has(tagName)) {
           record(file, sourceFile, node, bannedElements.get(tagName), "error");

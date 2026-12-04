@@ -257,6 +257,106 @@ test("design-system control geometry survives theme and density switches", async
   ).toBe(false);
 });
 
+test("semantic scales preserve content hierarchy across densities", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Scale contract runs on Chromium");
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1200, height: 900 });
+  await page.goto("/#actions");
+  await expect(page.locator("#actions")).toBeVisible();
+
+  const readMetrics = () =>
+    page.evaluate(() => {
+      const root = document.querySelector(".mf-root");
+      if (!(root instanceof HTMLElement)) {
+        throw new Error("Scale root missing");
+      }
+      let fixture = root.querySelector("[data-scale-fixture]");
+      if (!(fixture instanceof HTMLElement)) {
+        fixture = document.createElement("div");
+        fixture.className = "mf-root";
+        fixture.dataset.scaleFixture = "true";
+        fixture.innerHTML = `
+          <div class="mf-card">
+            <div class="mf-card__header">
+              <div>
+                <h3 class="mf-card__title">Scale fixture</h3>
+                <p class="mf-card__description">Required risk explanation.</p>
+              </div>
+            </div>
+            <div class="mf-card__content">Fixture content</div>
+          </div>
+        `;
+        fixture.dataset.mfTheme = root.dataset.mfTheme ?? "dark";
+        fixture.dataset.mfDensity = root.dataset.mfDensity ?? "comfortable";
+        document.body.append(fixture);
+      }
+      fixture.dataset.mfTheme = root.dataset.mfTheme ?? "dark";
+      fixture.dataset.mfDensity = root.dataset.mfDensity ?? "comfortable";
+      const card = fixture.querySelector(".mf-card");
+      if (!(card instanceof HTMLElement)) throw new Error("Scale card missing");
+      const content = card.querySelector(".mf-card__content");
+      const description = card.querySelector(".mf-card__description");
+      if (!(content instanceof HTMLElement) || !(description instanceof HTMLElement)) {
+        throw new Error("Card scale slots missing");
+      }
+      const rootStyle = getComputedStyle(fixture);
+      const contentStyle = getComputedStyle(content);
+      const descriptionStyle = getComputedStyle(description);
+      return {
+        inline: Number.parseFloat(rootStyle.getPropertyValue("--mf-gap-inline")),
+        compound: Number.parseFloat(rootStyle.getPropertyValue("--mf-gap-compound")),
+        group: Number.parseFloat(rootStyle.getPropertyValue("--mf-gap-group")),
+        block: Number.parseFloat(rootStyle.getPropertyValue("--mf-gap-block")),
+        panel: Number.parseFloat(rootStyle.getPropertyValue("--mf-panel-inset")),
+        section: Number.parseFloat(rootStyle.getPropertyValue("--mf-section-gap")),
+        page: Number.parseFloat(rootStyle.getPropertyValue("--mf-page-gap")),
+        panelPadding: Number.parseFloat(contentStyle.paddingLeft),
+        headerToContent: Number.parseFloat(contentStyle.paddingTop),
+        titleToDescription: Number.parseFloat(descriptionStyle.marginTop),
+      };
+    });
+
+  const comfortable = await readMetrics();
+  expect(comfortable).toMatchObject({
+    inline: 4,
+    compound: 8,
+    group: 12,
+    block: 16,
+    panel: 24,
+    section: 32,
+    page: 48,
+    panelPadding: 24,
+    headerToContent: 16,
+    titleToDescription: 8,
+  });
+  expect(comfortable.panelPadding).toBeGreaterThan(comfortable.headerToContent);
+  expect(comfortable.headerToContent).toBeGreaterThan(comfortable.group);
+
+  await page
+    .getByRole("group", { name: "组件密度" })
+    .getByRole("button", { name: "紧凑" })
+    .click();
+
+  const compact = await readMetrics();
+  expect(compact).toMatchObject({
+    inline: 4,
+    compound: 8,
+    group: 8,
+    block: 12,
+    panel: 20,
+    section: 24,
+    page: 32,
+    panelPadding: 20,
+    headerToContent: 12,
+    titleToDescription: 8,
+  });
+  expect(compact.panelPadding).toBeGreaterThan(compact.headerToContent);
+  expect(compact.headerToContent).toBeGreaterThan(compact.group);
+});
+
 test("brand color schemes update semantic accent tokens", async ({
   page,
   browserName,

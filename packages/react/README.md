@@ -114,6 +114,30 @@ Use `messages` for partial overrides. Nested objects are deep-merged with the se
 
 Typography primitives share font-size, line-height and zero letter-spacing tokens. Use `Prose` for continuous long-form content and `Icon` for standardized Lucide sizes, `1.5` stroke width and decorative or labeled accessibility semantics.
 
+## Visual scales and content economy
+
+Monoform keeps spacing, typography, control geometry and color as separate scale
+systems:
+
+- spacing uses a 4px base grid and an 8px macro rhythm;
+- control outer heights use 32px small/compact, 40px comfortable default and
+  48px large;
+- typography uses optical font sizes with explicit line-height roles;
+- icons, radii, borders and colors are not forced into spacing increments.
+
+Optimization and polish work must not invent explanatory copy. `CardDescription`
+and `PageHeader.description` are optional decision-support slots, not automatic
+companions for headings. Add visible text only for risks, permissions,
+constraints, errors, empty states or other necessary operation context.
+
+Use the semantic spacing roles `inline`, `compound`, `group`, `block`,
+`panel-inset`, `section` and `page`. A standard Card uses 24px inset, 8px from
+title to description and 16px from the heading group to content. Compact density
+uses 20px, 8px and 12px.
+
+Peer modules in one row must share layout tracks. Equivalent baselines, content
+starts and dividers align within 1px without per-module offsets.
+
 ## Sizes
 
 `ControlSize` provides `"sm" | "md" | "lg"` across form controls, selectors, SegmentedControl, Badge, Tag, Pagination and TabsList. Dialog and Drawer use `SurfaceSize`, adding `"full"`.

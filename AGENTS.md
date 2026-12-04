@@ -30,6 +30,14 @@ visual language.
   centerlines. Adjacent switches MUST use matching visible geometry.
 - Component documentation MUST remain contract-first and component-specific.
   Category boilerplate must not be presented as a finished definition.
+- Optimization, polish and redesign work MUST NOT add unsolicited visible copy.
+  Preserve existing product text unless the user explicitly requests new copy or
+  the copy is required for risk, constraints, permissions, errors or empty states.
+- Spacing and control geometry MUST use Monoform semantic scales. Do not scatter
+  arbitrary pixel gaps, control heights or per-module offsets through product UI.
+- Peer modules in one visual row MUST share layout tracks. Equivalent baselines,
+  content starts, horizontal separators and vertical dividers MUST align within
+  1 CSS pixel. Do not fix alignment with transforms or placeholder copy.
 
 ## Exceptions
 

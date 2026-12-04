@@ -94,7 +94,6 @@ export function App() {
         <Stack gap="5">
           <PageHeader
             title="工作区设置"
-            description="Monoform Field 与 React Hook Form、Zod 组合使用。"
             status={isSubmitSuccessful ? <Badge tone="success">已保存</Badge> : undefined}
           />
           <form noValidate onSubmit={handleSubmit(submit)}>

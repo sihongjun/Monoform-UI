@@ -142,6 +142,30 @@ Override selected messages while inheriting the rest of the dictionary:
 
 Typography uses shared font-size, line-height and letter-spacing tokens. `Prose` provides long-form paragraph, heading, list, quote and code rhythm; `Icon` standardizes Lucide sizes, stroke width and decorative or labeled accessibility semantics.
 
+## Visual scales and content economy
+
+Monoform uses separate scales for separate jobs:
+
+- layout spacing uses a 4px base grid and an 8px macro rhythm;
+- control outer geometry uses a 4px grid;
+- typography uses optical sizes with explicit 4px-rhythm line heights;
+- icons, radii, borders and colors keep their own optical or semantic systems.
+
+Product optimization work preserves existing copy by default. Do not add titles,
+subtitles, descriptions or helper copy unless the text communicates risk,
+permissions, constraints, units, errors, empty states or another required
+decision.
+
+Semantic spacing roles are `inline`, `compound`, `group`, `block`,
+`panel-inset`, `section` and `page`. Standard Cards use a 24px panel inset, 8px
+between title and description, and 16px from the heading group to content.
+Compact density uses 20px, 8px and 12px respectively.
+
+Peer modules in one visual row must share layout tracks. Equivalent title
+baselines, content starts, horizontal separators and vertical dividers must align
+within 1 CSS pixel. Do not use transforms, placeholder copy or per-module offsets
+to fake alignment.
+
 ## Component sizes
 
 Form controls and selectors support a shared `ControlSize`:
@@ -158,6 +182,8 @@ import type { ControlSize } from "@monoform-ui/react/core";
 - Dialog and Drawer use `SurfaceSize`, which adds `"full"`.
 - An explicit `size` always overrides the provider’s `comfortable` or `compact` density.
 - Omitting `size` keeps the density-responsive default.
+- `sm` is 32px, comfortable `md` is 40px, and `lg` is 48px.
+- Compact default is 32px.
 - A bare `Select` defaults to `width="auto"` so filter bars stay on one horizontal
   scan line. A `Select` placed inside `Field` automatically becomes `width="full"`;
   explicit `width` still wins.

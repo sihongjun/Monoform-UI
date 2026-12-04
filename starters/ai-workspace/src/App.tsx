@@ -55,7 +55,6 @@ export function App() {
         <Stack gap="5">
           <PageHeader
             title="研究协作空间"
-            description="消息、工具执行、上下文和模型设置保持在同一个工作平面。"
             actions={
               <Badge tone="info" dot>
                 运行中

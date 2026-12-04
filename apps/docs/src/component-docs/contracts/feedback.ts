@@ -32,7 +32,8 @@ export const feedbackComponentContracts: ComponentDocContract[] = [
     },
     visual: {
       sizes: ["sm", "md"],
-      density: "继承密度。",
+      density:
+        "使用与 Dialog 相同的 panel-inset、compound 和 block 间距；危险操作按钮共享同一行高度。",
       responsive: "移动端保持按钮可读并提供足够间距。",
     },
     related: ["Dialog", "Alert"],
@@ -70,7 +71,8 @@ export const feedbackComponentContracts: ComponentDocContract[] = [
     },
     visual: {
       sizes: ["sm", "md", "lg"],
-      density: "继承密度。",
+      density:
+        "面板使用 panel-inset；标题与描述使用 8px，主体区块使用 16px，尾部操作与主体使用 24px。",
       responsive: "移动端可占满视口宽度，内容可滚动。",
     },
     related: ["Dialog", "Sidebar", "Popover"],

@@ -92,7 +92,15 @@ export function buildReleaseNotes({ version, base, changelog, apiDiffText }) {
     "",
   ];
 
-  for (const heading of ["Added", "Changed", "Deprecated", "Removed", "Migration"]) {
+  for (const heading of [
+    "Added",
+    "Changed",
+    "Fixed",
+    "Deprecated",
+    "Removed",
+    "Security",
+    "Migration",
+  ]) {
     const items = changelogSections[heading];
     if (!items?.length) continue;
     lines.push(`## ${heading}`, "");

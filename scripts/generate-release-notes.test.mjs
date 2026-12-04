@@ -19,6 +19,10 @@ const changelog = `# Changelog
 
 - Improve focus restoration.
 
+### Fixed
+
+- Restore keyboard access for overflow regions.
+
 ### Migration
 
 - Pass \`type="submit"\` explicitly.
@@ -32,6 +36,7 @@ test("parses release sections from the selected version", () => {
   assert.deepEqual(parseChangelogVersion(changelog, "1.2.3"), {
     Added: ["Add `ButtonGroup`. This bullet wraps across lines."],
     Changed: ["Improve focus restoration."],
+    Fixed: ["Restore keyboard access for overflow regions."],
     Migration: ['Pass `type="submit"` explicitly.'],
   });
 });
@@ -65,6 +70,7 @@ test("builds release notes with changelog and API diff evidence", () => {
   });
   assert.match(notes, /# @monoform-ui\/react 1\.2\.3 Release Notes/);
   assert.match(notes, /## Added[\s\S]*ButtonGroup/);
+  assert.match(notes, /## Fixed[\s\S]*keyboard access/);
   assert.match(notes, /## API Diff[\s\S]*AddedValue/);
   assert.match(notes, /## Required Verification/);
 });

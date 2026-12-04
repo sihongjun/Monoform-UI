@@ -357,6 +357,85 @@ test("semantic scales preserve content hierarchy across densities", async ({
   expect(compact.headerToContent).toBeGreaterThan(compact.group);
 });
 
+test("text roles meet AA contrast on the brightest surface", async ({
+  page,
+  browserName,
+}) => {
+  test.skip(browserName !== "chromium", "Color contrast contract runs on Chromium");
+  await page.goto("/");
+
+  for (const theme of ["dark", "light"] as const) {
+    const contrasts = await page.evaluate((currentTheme) => {
+      const parse = (value: string) => {
+        const match = value.match(/rgba?\(([^)]+)\)/);
+        if (!match) throw new Error(`Unsupported color: ${value}`);
+        const channels = match[1].split(/[,\s/]+/).map(Number);
+        return {
+          r: channels[0],
+          g: channels[1],
+          b: channels[2],
+          a: channels[3] ?? 1,
+        };
+      };
+      const composite = (
+        foreground: ReturnType<typeof parse>,
+        background: ReturnType<typeof parse>,
+      ) => ({
+        r: foreground.r * foreground.a + background.r * (1 - foreground.a),
+        g: foreground.g * foreground.a + background.g * (1 - foreground.a),
+        b: foreground.b * foreground.a + background.b * (1 - foreground.a),
+        a: 1,
+      });
+      const luminance = ({ r, g, b }: { r: number; g: number; b: number }) => {
+        const convert = (channel: number) => {
+          const normalized = channel / 255;
+          return normalized <= 0.03928
+            ? normalized / 12.92
+            : ((normalized + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * convert(r) + 0.7152 * convert(g) + 0.0722 * convert(b);
+      };
+      const contrast = (
+        foreground: ReturnType<typeof parse>,
+        background: ReturnType<typeof parse>,
+      ) => {
+        const fg = luminance(composite(foreground, background));
+        const bg = luminance(background);
+        return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      };
+
+      const probe = document.createElement("div");
+      probe.className = "mf-root";
+      probe.dataset.mfTheme = currentTheme;
+      probe.dataset.mfDensity = "comfortable";
+      probe.style.backgroundColor = "var(--mf-surface-4)";
+      probe.innerHTML = `
+        <span class="mf-text--default" style="color: var(--mf-text)">Default</span>
+        <span class="mf-text--muted" style="color: var(--mf-text-muted)">Muted</span>
+        <span class="mf-text--subtle" style="color: var(--mf-text-subtle)">Subtle</span>
+      `;
+      document.body.append(probe);
+      const background = parse(getComputedStyle(probe).backgroundColor);
+      const values = ["default", "muted", "subtle"].map((name) => {
+        const element = probe.querySelector(`.mf-text--${name}`);
+        if (!(element instanceof HTMLElement)) {
+          throw new Error(`Missing ${name} text probe`);
+        }
+        return {
+          name,
+          ratio: contrast(parse(getComputedStyle(element).color), background),
+        };
+      });
+      probe.remove();
+      return values;
+    }, theme);
+
+    for (const { name, ratio } of contrasts) {
+      expect(ratio, `${theme} ${name} contrast`).toBeGreaterThanOrEqual(4.5);
+    }
+  }
+});
+
 test("brand color schemes update semantic accent tokens", async ({
   page,
   browserName,

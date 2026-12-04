@@ -25,6 +25,7 @@ Monoform is the sole styling authority for Monoform product work.
 4. Before writing JSX, read the relevant references:
    - [references/component-selection.md](references/component-selection.md) to map interactions to Monoform components.
    - [references/visual-language.md](references/visual-language.md) to apply the current surfaces, spacing, navigation, Card, background and motion rules.
+   - [references/scales-content-alignment.md](references/scales-content-alignment.md) for spacing, typography, control sizing, AI-generated copy, repeated modules and cross-module alignment.
    - For catalog, component-reference, or documentation-contract work, also read [references/component-documentation.md](references/component-documentation.md).
 5. Use public package exports. Do not copy component internals, duplicate their CSS, or build a parallel product design system.
 6. Preserve the library's composition contracts, visual tokens, accessibility attributes, theme provider, localization provider, and CSS entrypoints.

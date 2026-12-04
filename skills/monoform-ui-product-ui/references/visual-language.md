@@ -154,6 +154,14 @@ Do not build a custom sidebar, icon rail or mobile navigation when these AppShel
 - Use `Prose` only for continuous long-form content. Do not use it around form fields, tables, cards or short labels.
 - Keep long-form reading width constrained by `--mf-prose-measure`; paragraphs use `--mf-space-3`, sections use `--mf-space-6`.
 
+## Content Economy And Scale
+
+- Read [scales-content-alignment.md](scales-content-alignment.md) before changing spacing, type roles, control sizing, repeated modules or generated copy.
+- Optimization tasks must not add unsolicited visible headings, subtitles, descriptions or helper copy.
+- Spacing uses semantic relationship roles; do not scatter raw pixel values through components.
+- Font sizes are optical. Icons, radii, borders and colors do not use a spacing grid.
+- Peer modules in one visual row must align equivalent baselines, content starts and dividers within 1px. Use shared layout tracks, not per-module offsets.
+
 ## Icons
 
 - Use `Icon` for decorative or semantic Lucide icons and `IconButton` when the icon is an action.

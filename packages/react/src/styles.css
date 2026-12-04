@@ -16,7 +16,7 @@
   --mf-control-focus-ring: color-mix(in srgb, var(--mf-accent) 22%, transparent);
   --mf-text: #ffffff;
   --mf-text-muted: rgba(202, 202, 202, 0.72);
-  --mf-text-subtle: #8f8f8f;
+  --mf-text-subtle: #949494;
   --mf-brand: #ff5500;
   --mf-brand-hover: #ff742e;
   --mf-brand-contrast: #190700;

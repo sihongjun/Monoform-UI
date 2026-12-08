@@ -1,6 +1,6 @@
-# @monoform-ui/react 0.3.0-beta.1 Release Notes
+# @monoform-ui/react 0.3.0-beta.2 Release Notes
 
-Generated from Git base `v0.2.0-beta.2`.
+Generated from Git base `v0.3.0-beta.1`.
 
 ## Added
 
@@ -13,6 +13,10 @@ Generated from Git base `v0.2.0-beta.2`.
 - Keep chart dependencies out of `core` and the root runtime entry.
 - Add charts to catalog, compatibility, package-size and startup-budget gates.
 - Sync chart rules to the Monoform Codex skill.
+
+## Fixed
+
+- Resolve the `@monoform-ui/react/charts` source subpath in clean docs typechecks before build artifacts exist.
 
 ## API Diff
 

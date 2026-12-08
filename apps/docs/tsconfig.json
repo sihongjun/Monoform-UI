@@ -8,6 +8,7 @@
       "@monoform-ui/react/core": ["../../packages/react/src/core.ts"],
       "@monoform-ui/react/ai": ["../../packages/react/src/ai.ts"],
       "@monoform-ui/react/data": ["../../packages/react/src/data.ts"],
+      "@monoform-ui/react/charts": ["../../packages/react/src/charts-entry.ts"],
       "@monoform-ui/react/effects": ["../../packages/react/src/effects.ts"],
       "@monoform-ui/react/catalog": ["../../packages/react/src/catalog.ts"]
     }

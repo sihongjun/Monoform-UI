@@ -4,7 +4,7 @@ Monochrome React components for data-rich enterprise workflows and AI-native pro
 
 [Open the live component documentation](https://sihongjun.github.io/Monoform-UI/)
 
-> Current status: `0.3.0-beta.1` internal Beta. The component surface is broad and usable, but DataGrid, Agent surfaces, advanced inputs and charts remain Beta; WebGL effects are Experimental. The full release gate is still in progress.
+> Current status: `0.3.0-beta.2` internal Beta. The component surface is broad and usable, but DataGrid, Agent surfaces, advanced inputs and charts remain Beta; WebGL effects are Experimental. The full release gate is still in progress.
 
 ## Included in this tranche
 

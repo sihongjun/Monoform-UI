@@ -2,7 +2,7 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/).
 
-## 0.3.0-beta.1
+## 0.3.0-beta.2
 
 ### Added
 
@@ -22,6 +22,11 @@ All notable changes follow [Semantic Versioning](https://semver.org/).
 - Add charts to package-size, startup-budget, compatibility and catalog gates.
 - Sync chart selection, visual and accessibility rules to the Monoform Codex
   skill.
+
+### Fixed
+
+- Resolve the `@monoform-ui/react/charts` source subpath in clean docs
+  typechecks before build artifacts exist.
 
 ## 0.2.0-beta.2
 

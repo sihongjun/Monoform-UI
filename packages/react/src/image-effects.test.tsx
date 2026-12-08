@@ -1,5 +1,5 @@
-import { act, createRef } from "react";
-import { render, screen } from "@testing-library/react";
+import { createRef } from "react";
+import { act, render, screen } from "@testing-library/react";
 import { vi } from "vitest";
 import { ImageGeneration, ThemeProvider, type ImageGenerationHandle } from "./index";
 

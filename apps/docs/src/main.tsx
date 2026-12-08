@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider, ToastProvider, TooltipProvider } from "@monoform-ui/react";
 import "@monoform-ui/react/core.css";
+import "@monoform-ui/react/charts.css";
 import "@monoform-ui/react/effects.css";
 import "@monoform-ui/react/backgrounds.css";
 import { App } from "./App";

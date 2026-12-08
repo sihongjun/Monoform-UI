@@ -28,6 +28,12 @@ visual language.
   one-page visual problem.
 - Controls sharing a horizontal row MUST have equal computed outer heights and
   centerlines. Adjacent switches MUST use matching visible geometry.
+- Quantitative charts MUST use the public `@monoform-ui/react/charts` entry and
+  Monoform chart components. Do not introduce Recharts, ECharts, Chart.js or
+  another chart visual system.
+- `core` and the root runtime entry MUST NOT eagerly import chart dependencies.
+- Every chart MUST expose an accessible name, keyboard data navigation where
+  interactive, a hidden data summary, and light/dark Axe coverage.
 - Component documentation MUST remain contract-first and component-specific.
   Category boilerplate must not be presented as a finished definition.
 - Optimization, polish and redesign work MUST NOT add unsolicited visible copy.

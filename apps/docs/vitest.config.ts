@@ -23,6 +23,13 @@ export default defineConfig({
         replacement: resolve(import.meta.dirname, "../../packages/react/src/data.ts"),
       },
       {
+        find: "@monoform-ui/react/charts",
+        replacement: resolve(
+          import.meta.dirname,
+          "../../packages/react/src/charts-entry.ts",
+        ),
+      },
+      {
         find: "@monoform-ui/react",
         replacement: resolve(import.meta.dirname, "../../packages/react/src/index.ts"),
       },

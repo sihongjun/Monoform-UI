@@ -136,6 +136,17 @@ test.describe("visual regression", () => {
     });
   });
 
+  test("chart component family", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "chromium", "Baselines use desktop Chromium");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/#charts");
+    const section = page.locator("#charts");
+    await section.scrollIntoViewIfNeeded();
+    await expect(section).toHaveScreenshot("chart-family.png", {
+      fullPage: false,
+    });
+  });
+
   test("dual navigation layout in the dark theme", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "chromium", "Baselines use desktop Chromium");
     await page.goto("/#component/PrimaryNavigation");

@@ -2428,6 +2428,15 @@ export interface MonoformMessages {
         contextRemaining: (remaining: string) => string;
     };
     // (undocumented)
+    charts: {
+        empty: string;
+        other: string;
+        currentValue: string;
+        legend: string;
+        labelColumn: string;
+        valueColumn: string;
+    };
+    // (undocumented)
     common: {
         close: string;
         clear: string;

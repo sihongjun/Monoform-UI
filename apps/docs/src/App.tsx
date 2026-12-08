@@ -180,6 +180,14 @@ import {
   type TreeNode,
   type VoiceOrbEmotion,
 } from "@monoform-ui/react";
+import {
+  BarChart,
+  DonutChart,
+  LineChart,
+  RadialGauge,
+  Sparkline,
+  type ChartSeries,
+} from "@monoform-ui/react/charts";
 import { componentCatalog, componentCatalogByCategory } from "@monoform-ui/react/catalog";
 import {
   getComponentDocContract,
@@ -358,6 +366,57 @@ const agentParameters: AgentInputParameter[] = [
       { value: "fast", label: "快速" },
       { value: "balanced", label: "平衡" },
       { value: "deep", label: "深度" },
+    ],
+  },
+];
+
+const chartTrendSeries: ChartSeries[] = [
+  {
+    id: "requests",
+    label: "请求量",
+    points: [
+      { x: "12-01", y: 420 },
+      { x: "12-02", y: 510 },
+      { x: "12-03", y: 468 },
+      { x: "12-04", y: 602 },
+      { x: "12-05", y: 648 },
+      { x: "12-06", y: 710 },
+    ],
+  },
+  {
+    id: "errors",
+    label: "错误量",
+    semanticTone: "danger",
+    points: [
+      { x: "12-01", y: 54 },
+      { x: "12-02", y: 48 },
+      { x: "12-03", y: 39 },
+      { x: "12-04", y: 42 },
+      { x: "12-05", y: 31 },
+      { x: "12-06", y: 26 },
+    ],
+  },
+];
+
+const chartBarSeries: ChartSeries[] = [
+  {
+    id: "platform",
+    label: "平台团队",
+    points: [
+      { x: "周一", y: 38 },
+      { x: "周二", y: 52 },
+      { x: "周三", y: 46 },
+      { x: "周四", y: 61 },
+    ],
+  },
+  {
+    id: "security",
+    label: "安全团队",
+    points: [
+      { x: "周一", y: 22 },
+      { x: "周二", y: 28 },
+      { x: "周三", y: 34 },
+      { x: "周四", y: 31 },
     ],
   },
 ];
@@ -757,6 +816,11 @@ const sidebarGroups: NavMenuGroup[] = [
       { id: "data-grid", label: "数据表格", href: "#data-grid" },
       { id: "data-workbench", label: "数据工作台", href: "#data-workbench" },
     ],
+  },
+  {
+    id: "charts",
+    label: "数据图表",
+    items: [{ id: "charts", label: "图表概览", href: "#charts" }],
   },
   {
     id: "ai",
@@ -2906,6 +2970,114 @@ export function App() {
                 />
               </CardContent>
             </Card>
+          </section>
+
+          <section className="demo-section" id="charts">
+            <div className="demo-section-heading">
+              <div>
+                <span className="demo-eyebrow">11B / 数据图表</span>
+                <Heading as="h2" size="lg">
+                  用趋势、比较与构成解释数据
+                </Heading>
+              </div>
+              <Badge tone="info">Beta</Badge>
+            </div>
+
+            <Grid columns="1.18fr 0.82fr" gap={4} className="demo-component-grid">
+              <Card>
+                <CardHeader>
+                  <div>
+                    <CardTitle>请求与错误趋势</CardTitle>
+                    <CardDescription>
+                      多系列折线共享时间轴，危险语义只用于错误系列。
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <LineChart
+                    aria-label="请求与错误趋势"
+                    series={chartTrendSeries}
+                    height={260}
+                    formatX={(value) => String(value)}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div>
+                    <CardTitle>配额与近期变化</CardTitle>
+                    <CardDescription>范围值与紧凑趋势使用不同图表职责。</CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <Stack gap={4}>
+                    <RadialGauge
+                      aria-label="本月配额使用"
+                      value={68}
+                      label="本月配额"
+                      height={190}
+                    />
+                    <Sparkline
+                      aria-label="近七日请求趋势"
+                      values={[18, 24, 21, 36, 32, 49, 46, 58]}
+                      height={40}
+                      area
+                      showLast
+                    />
+                  </Stack>
+                </CardContent>
+              </Card>
+            </Grid>
+
+            <Grid
+              columns="1fr 1fr"
+              gap={4}
+              className="demo-component-grid"
+              style={{ marginTop: 16 }}
+            >
+              <Card>
+                <CardHeader>
+                  <div>
+                    <CardTitle>团队使用量</CardTitle>
+                    <CardDescription>分组柱状图用于离散分类比较。</CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <BarChart
+                    aria-label="团队周使用量"
+                    series={chartBarSeries}
+                    height={250}
+                    formatX={(value) => String(value)}
+                  />
+                </CardContent>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <div>
+                    <CardTitle>套餐构成</CardTitle>
+                    <CardDescription>
+                      少量类别使用环形图，精确值保留在图例中。
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <DonutChart
+                    aria-label="套餐构成"
+                    centerLabel="套餐用户"
+                    height={250}
+                    data={[
+                      { label: "Free", value: 38 },
+                      { label: "Team", value: 31 },
+                      { label: "Pro", value: 18 },
+                      { label: "Business", value: 9 },
+                      { label: "Enterprise", value: 4 },
+                    ]}
+                  />
+                </CardContent>
+              </Card>
+            </Grid>
           </section>
 
           <section className="demo-section demo-section--ai" id="ai-status">

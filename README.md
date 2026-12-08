@@ -4,7 +4,7 @@ Monochrome React components for data-rich enterprise workflows and AI-native pro
 
 [Open the live component documentation](https://sihongjun.github.io/Monoform-UI/)
 
-> Current status: `0.2.0-beta.2` internal Beta. The component surface is broad and usable, but DataGrid, Agent surfaces and advanced inputs remain Beta; WebGL effects are Experimental. The full release gate is still in progress.
+> Current status: `0.3.0-beta.1` internal Beta. The component surface is broad and usable, but DataGrid, Agent surfaces, advanced inputs and charts remain Beta; WebGL effects are Experimental. The full release gate is still in progress.
 
 ## Included in this tranche
 
@@ -26,10 +26,11 @@ Monochrome React components for data-rich enterprise workflows and AI-native pro
 - AI page recipes: a chat workspace, agent task console and creation studio composed entirely from Monoform components.
 - SaaS page recipes: dashboard, settings, team, data list with detail and empty workspace, including a React Hook Form + Zod settings example.
 - Data workbench: `FilterBuilder`, `ColumnSettings`, `SavedViews`, `BulkActionBar`, `TreeView`, `Timeline`, `MediaGrid`, `DocumentList`, `List`, `Table`.
+- Charts: `Sparkline`, `LineChart`, `BarChart`, `DonutChart`, `RadialGauge`.
 - AI interface: `AIStatusOrb`, `AIStatusPill`, `aiStatusLabels`.
 - Utilities: `useControllableState`, `cn`.
 
-The package exposes a Chinese-first surface with explicit Stable, Beta and Experimental maturity. The 144-component figure is a roadmap target, not a claim that every listed component is release-ready.
+The package exposes a Chinese-first surface with explicit Stable, Beta and Experimental maturity. The 146-component figure reflects the current catalog, not a claim that every listed component is release-ready.
 
 ## Development
 
@@ -97,10 +98,12 @@ For smaller applications, focused entry points avoid loading AI, data and WebGL 
 
 ```tsx
 import { Button, ThemeProvider } from "@monoform-ui/react/core";
+import { LineChart } from "@monoform-ui/react/charts";
 import { AgentInput } from "@monoform-ui/react/ai";
 import { DataGrid } from "@monoform-ui/react/data";
 import { ImageGeneration } from "@monoform-ui/react/effects";
 import "@monoform-ui/react/core.css";
+import "@monoform-ui/react/charts.css";
 import "@monoform-ui/react/effects.css";
 ```
 

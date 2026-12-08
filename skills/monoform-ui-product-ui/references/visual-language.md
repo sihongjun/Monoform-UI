@@ -193,6 +193,7 @@ Preserve the current component geometry and surface treatment:
 - Use 1px separators and spacing to group information. Do not turn every row into a Card.
 - Do not place ambient motion, image backgrounds or heavy blur behind data.
 - Search, filter, export and column controls in one toolbar must share a stable height.
+- Charts use the strict rules in [charts.md](charts.md): solid surfaces, semantic series colors, sparse grid lines, thin paths and no gradients, glow, 3D or decorative motion.
 
 ### Collection Layouts
 

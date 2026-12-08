@@ -3,9 +3,9 @@
     "core": {
       "entry": "core.js",
       "css": ["core.css"],
-      "maxJsGzipKiB": 43,
+      "maxJsGzipKiB": 44,
       "maxCssGzipKiB": 24,
-      "maxTotalGzipKiB": 65
+      "maxTotalGzipKiB": 66
     },
     "ai": {
       "entry": "ai.js",
@@ -20,6 +20,13 @@
       "maxJsGzipKiB": 38,
       "maxCssGzipKiB": 24,
       "maxTotalGzipKiB": 60
+    },
+    "charts": {
+      "entry": "charts.js",
+      "css": ["core.css", "charts.css"],
+      "maxJsGzipKiB": 44,
+      "maxCssGzipKiB": 26,
+      "maxTotalGzipKiB": 70
     },
     "index": {
       "entry": "index.js",

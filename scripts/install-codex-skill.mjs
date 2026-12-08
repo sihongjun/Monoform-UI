@@ -20,6 +20,8 @@ const required = [
   "references/enforcement.md",
   "references/component-selection.md",
   "references/visual-language.md",
+  "references/scales-content-alignment.md",
+  "references/charts.md",
   "references/component-documentation.md",
   "scripts/check-component-usage.mjs",
 ];

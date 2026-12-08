@@ -2,7 +2,7 @@
 
 Monochrome React components for data-rich enterprise workflows and AI-native products.
 
-Version `0.2.0-beta.2` exposes a Chinese-first component surface across themes, layout, actions, forms, overlays, navigation, feedback, data and AI. Stable, Beta and Experimental maturity is published through `@monoform-ui/react/catalog`.
+Version `0.3.0-beta.1` exposes a Chinese-first component surface across themes, layout, actions, forms, overlays, navigation, feedback, data, charts and AI. Stable, Beta and Experimental maturity is published through `@monoform-ui/react/catalog`.
 
 ## Install
 
@@ -41,11 +41,13 @@ Focused entries are available for smaller bundles:
 
 ```tsx
 import { Button } from "@monoform-ui/react/core";
+import { LineChart } from "@monoform-ui/react/charts";
 import { AgentInput } from "@monoform-ui/react/ai";
 import { DataGrid } from "@monoform-ui/react/data";
 import { Backdrop, MediaBackdrop, Surface } from "@monoform-ui/react/backgrounds";
 import { ImageGeneration } from "@monoform-ui/react/effects";
 import "@monoform-ui/react/core.css";
+import "@monoform-ui/react/charts.css";
 import "@monoform-ui/react/backgrounds.css";
 import "@monoform-ui/react/effects.css";
 ```

@@ -35,9 +35,10 @@ Do not treat category-level boilerplate as a component definition.
 
 Current Monoform workspace baseline:
 
-- 141/141 public catalog entries have authored contracts.
+- 146/146 public catalog entries have authored contracts.
 - 40/40 Tier A components are `complete`.
 - All 22 AI components use authored component-level contracts.
+- All five chart components use authored component-level contracts.
 - Foundation, advanced forms, data, effects, patterns, hooks and utilities are
   authored at `reference` or higher.
 - The current stub count is zero.

@@ -21,6 +21,7 @@ export default defineConfig({
         core: resolve(import.meta.dirname, "src/core.ts"),
         ai: resolve(import.meta.dirname, "src/ai.ts"),
         data: resolve(import.meta.dirname, "src/data.ts"),
+        charts: resolve(import.meta.dirname, "src/charts-entry.ts"),
         effects: resolve(import.meta.dirname, "src/effects.ts"),
         backgrounds: resolve(import.meta.dirname, "src/backgrounds.tsx"),
         catalog: resolve(import.meta.dirname, "src/catalog.ts"),

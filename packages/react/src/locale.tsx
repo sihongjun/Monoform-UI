@@ -15,6 +15,14 @@ export interface MonoformMessages {
       offline: string;
     };
   };
+  charts: {
+    empty: string;
+    other: string;
+    currentValue: string;
+    legend: string;
+    labelColumn: string;
+    valueColumn: string;
+  };
   forms: {
     searchPlaceholder: string;
     clearSearch: string;
@@ -383,6 +391,14 @@ export const zhCNMessages: MonoformMessages = {
       busy: "忙碌",
       offline: "离线",
     },
+  },
+  charts: {
+    empty: "暂无图表数据",
+    other: "其他",
+    currentValue: "当前值",
+    legend: "图例",
+    labelColumn: "标签",
+    valueColumn: "数值",
   },
   forms: {
     searchPlaceholder: "搜索…",
@@ -787,6 +803,14 @@ export const enUSMessages: MonoformMessages = {
       busy: "Busy",
       offline: "Offline",
     },
+  },
+  charts: {
+    empty: "No chart data",
+    other: "Other",
+    currentValue: "Current value",
+    legend: "Legend",
+    labelColumn: "Label",
+    valueColumn: "Value",
   },
   forms: {
     searchPlaceholder: "Search...",

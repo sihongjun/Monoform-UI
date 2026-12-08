@@ -2,6 +2,27 @@
 
 All notable changes follow [Semantic Versioning](https://semver.org/).
 
+## 0.3.0-beta.1
+
+### Added
+
+- Add the independent `@monoform-ui/react/charts` entry with `Sparkline`,
+  `LineChart`, `BarChart`, `DonutChart` and `RadialGauge`.
+- Add shared chart data contracts, responsive measurement, keyboard data
+  navigation, tooltip disclosure and visually hidden data tables.
+- Add light/dark chart series tokens, semantic tone support and a dedicated
+  charts style entry.
+- Add chart component contracts, catalog entries, documentation examples and a
+  dashboard chart section.
+- Add chart Axe, responsive, keyboard and visual regression coverage.
+
+### Changed
+
+- Keep chart dependencies out of `core` and the root runtime entry.
+- Add charts to package-size, startup-budget, compatibility and catalog gates.
+- Sync chart selection, visual and accessibility rules to the Monoform Codex
+  skill.
+
 ## 0.2.0-beta.2
 
 ### Fixed

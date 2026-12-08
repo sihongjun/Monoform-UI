@@ -4,9 +4,11 @@
     "dist/index.js": 10,
     "dist/ai.js": 5,
     "dist/data.js": 5,
+    "dist/charts.js": 32,
     "dist/backgrounds.js": 8,
     "dist/effects.js": 5,
     "dist/core.css": 26,
+    "dist/charts.css": 3,
     "dist/styles.css": 32
   }
 }

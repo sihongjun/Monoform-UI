@@ -17,11 +17,18 @@
   ],
   "bannedDependencies": [
     "@chakra-ui/",
+    "@mui/x-charts",
+    "@nivo/",
     "@emotion/",
     "@mui/",
     "@radix-ui/themes",
     "antd",
     "bootstrap",
+    "chart.js",
+    "echarts",
+    "highcharts",
+    "recharts",
+    "react-chartjs-2",
     "react-bootstrap",
     "styled-components"
   ]

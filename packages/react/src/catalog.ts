@@ -6,6 +6,7 @@ export type ComponentCategory =
   | "navigation"
   | "layers-feedback"
   | "data"
+  | "charts"
   | "ai"
   | "effects"
   | "patterns"
@@ -60,6 +61,11 @@ export const componentCategories: ComponentCatalogCategory[] = [
     id: "data",
     label: "数据 Data",
     description: "表格、筛选、列设置、保存视图和层级数据。",
+  },
+  {
+    id: "charts",
+    label: "数据图表 Charts",
+    description: "趋势、比较、构成、配额和后台分析图表。",
   },
   {
     id: "ai",
@@ -128,6 +134,13 @@ const categoryGuidance: Record<
     accessibility: "表格结构、行选择与工具栏均有名称",
     fallback: "移动端转为卡片和详情视图",
     compatibility: "React 18.2+ / 19；DataGrid 标记 Beta",
+  },
+  charts: {
+    controlled: "数据、尺寸、格式化和状态由调用方控制",
+    keyboard: "图表区域支持方向键浏览数据点，Esc 关闭 Tooltip",
+    accessibility: "可访问摘要与隐藏数据表覆盖图表数据",
+    fallback: "空数据、加载和缺失值均有稳定状态",
+    compatibility: "Beta；SVG、ResizeObserver 与 Intl",
   },
   ai: {
     controlled: "文本、模型、参数、消息和推理状态支持受控接口",
@@ -279,6 +292,13 @@ export const componentCatalog: ComponentCatalogEntry[] = [
     "Timeline",
     "MediaGrid",
     "DocumentList",
+  ]),
+  ...entries("charts", "beta", "component", [
+    "Sparkline",
+    "LineChart",
+    "BarChart",
+    "DonutChart",
+    "RadialGauge",
   ]),
   ...entries("ai", "beta", "component", [
     "AIStatusOrb",

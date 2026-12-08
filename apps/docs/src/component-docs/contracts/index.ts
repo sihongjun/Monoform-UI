@@ -3,6 +3,7 @@ import { actionComponentContracts } from "./actions";
 import { extraActionContracts } from "./actions-extra";
 import { aiComponentContracts } from "./ai";
 import { coreComponentContracts } from "./core";
+import { chartComponentContracts } from "./charts";
 import { dataComponentContracts } from "./data";
 import { effectComponentContracts } from "./effects";
 import { feedbackComponentContracts } from "./feedback";
@@ -40,6 +41,7 @@ export const componentDocContracts = [
   ...navigationComponentContracts,
   ...extraNavigationContracts,
   ...dataComponentContracts,
+  ...chartComponentContracts,
   ...effectComponentContracts,
   ...patternComponentContracts,
   ...utilityContracts,

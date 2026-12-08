@@ -92,6 +92,14 @@ import {
 import { Backdrop, MediaBackdrop, Surface } from "@monoform-ui/react";
 import { DataGrid, DocumentList, MediaGrid } from "@monoform-ui/react/data";
 import {
+  BarChart,
+  DonutChart,
+  LineChart,
+  RadialGauge,
+  Sparkline,
+  type ChartSeries,
+} from "@monoform-ui/react/charts";
+import {
   AgentInput,
   AICreationInput,
   AIStatusOrb,
@@ -1096,6 +1104,89 @@ const peoplePickerOrganizations: PeoplePickerOrganization[] = [
       },
     ],
   },
+];
+
+const chartTrendSeries: ChartSeries[] = [
+  {
+    id: "requests",
+    label: "请求量",
+    points: [
+      { x: "2026-11-25", y: 820 },
+      { x: "2026-11-26", y: 932 },
+      { x: "2026-11-27", y: 901 },
+      { x: "2026-11-28", y: 1134 },
+      { x: "2026-11-29", y: 1088 },
+      { x: "2026-11-30", y: 1260 },
+    ],
+  },
+  {
+    id: "errors",
+    label: "错误量",
+    semanticTone: "danger",
+    points: [
+      { x: "2026-11-25", y: 88 },
+      { x: "2026-11-26", y: 72 },
+      { x: "2026-11-27", y: 64 },
+      { x: "2026-11-28", y: 58 },
+      { x: "2026-11-29", y: 42 },
+      { x: "2026-11-30", y: 37 },
+    ],
+  },
+];
+
+const chartComparisonSeries: ChartSeries[] = [
+  {
+    id: "platform",
+    label: "平台团队",
+    points: [
+      { x: "Web", y: 42 },
+      { x: "API", y: 68 },
+      { x: "CLI", y: 24 },
+    ],
+  },
+  {
+    id: "security",
+    label: "安全团队",
+    points: [
+      { x: "Web", y: 28 },
+      { x: "API", y: 46 },
+      { x: "CLI", y: 18 },
+    ],
+  },
+];
+
+const chartCommonProps: PropRow[] = [
+  {
+    name: "aria-label",
+    type: "string",
+    defaultValue: "required",
+    description: "图表可访问名称。",
+  },
+  {
+    name: "height",
+    type: "number",
+    defaultValue: "组件默认值",
+    description: "图表绘图区高度。",
+  },
+  {
+    name: "loading",
+    type: "boolean",
+    defaultValue: "false",
+    description: "显示加载状态。",
+  },
+  {
+    name: "emptyMessage",
+    type: "ReactNode",
+    defaultValue: "本地化文案",
+    description: "空数据状态标题。",
+  },
+  {
+    name: "formatValue",
+    type: "(value, point?) => string",
+    defaultValue: "Intl.NumberFormat",
+    description: "数值格式化函数。",
+  },
+  common.className,
 ];
 
 const buttonProps: PropRow[] = [
@@ -2891,6 +2982,234 @@ export const componentDocRegistry: Record<string, ComponentDocSpec> = {
       />
     ),
   },
+  Sparkline: {
+    tier: "B",
+    sizes: ["sm", "md"],
+    states: ["default", "loading", "empty"],
+    props: [
+      ...chartCommonProps,
+      {
+        name: "values",
+        type: "ChartValue[]",
+        defaultValue: "required",
+        description: "按顺序绘制的单一数值序列。",
+      },
+      {
+        name: "area",
+        type: "boolean",
+        defaultValue: "false",
+        description: "是否填充趋势路径。",
+      },
+      {
+        name: "showLast",
+        type: "boolean",
+        defaultValue: "false",
+        description: "是否标记最后一个有效值。",
+      },
+    ],
+    usage: {
+      do: ["用于指标卡中的短期方向提示。"],
+      avoid: ["不要用它替代需要精确读数的主图表。"],
+    },
+    render: ({ size, state }) => (
+      <Sparkline
+        aria-label="请求趋势"
+        height={size === "sm" ? 28 : 40}
+        values={state === "empty" ? [] : [18, 24, 21, 36, 32, 49, 46, 58]}
+        loading={state === "loading"}
+        area
+        showLast
+      />
+    ),
+  },
+  LineChart: {
+    tier: "B",
+    sizes: ["md"],
+    states: ["default", "loading", "empty"],
+    props: [
+      ...chartCommonProps,
+      {
+        name: "series",
+        type: "ChartSeries[]",
+        defaultValue: "required",
+        description: "一个或多个趋势系列。",
+      },
+      {
+        name: "xScale",
+        type: '"time" | "category"',
+        defaultValue: '"time"',
+        description: "时间序列或分类序列。",
+      },
+      {
+        name: "area",
+        type: "boolean",
+        defaultValue: "false",
+        description: "显示折线下方的面积填充。",
+      },
+      {
+        name: "formatX",
+        type: "(value, point?) => string",
+        defaultValue: "Intl.DateTimeFormat",
+        description: "X 轴和 Tooltip 标签格式化。",
+      },
+    ],
+    usage: {
+      do: ["用于趋势、波动和多系列比较。"],
+      avoid: ["不要用于离散排行或精确值比较。"],
+    },
+    render: ({ state }) => (
+      <LineChart
+        aria-label="请求与错误趋势"
+        height={260}
+        series={state === "empty" ? [] : chartTrendSeries}
+        loading={state === "loading"}
+      />
+    ),
+  },
+  BarChart: {
+    tier: "B",
+    sizes: ["md"],
+    states: ["default", "loading", "empty"],
+    props: [
+      ...chartCommonProps,
+      {
+        name: "series",
+        type: "ChartSeries[]",
+        defaultValue: "required",
+        description: "一个或多个分类系列。",
+      },
+      {
+        name: "orientation",
+        type: '"vertical" | "horizontal"',
+        defaultValue: '"vertical"',
+        description: "柱体方向。",
+      },
+      {
+        name: "grouping",
+        type: '"grouped" | "stacked"',
+        defaultValue: '"grouped"',
+        description: "多系列分组或堆叠。",
+      },
+      {
+        name: "formatX",
+        type: "(value, point?) => string",
+        defaultValue: "String",
+        description: "分类标签格式化。",
+      },
+    ],
+    usage: {
+      do: ["用于排行、分类比较和多系列堆叠。"],
+      avoid: ["不要把连续时间轴伪装成分类柱。"],
+    },
+    render: ({ state }) => (
+      <BarChart
+        aria-label="渠道使用量"
+        height={260}
+        series={state === "empty" ? [] : chartComparisonSeries}
+        loading={state === "loading"}
+      />
+    ),
+  },
+  DonutChart: {
+    tier: "B",
+    sizes: ["md"],
+    states: ["default", "loading", "empty"],
+    props: [
+      ...chartCommonProps,
+      {
+        name: "data",
+        type: "ChartSlice[]",
+        defaultValue: "required",
+        description: "类别与数值列表。",
+      },
+      {
+        name: "maxSlices",
+        type: "number",
+        defaultValue: "6",
+        description: "超出后自动聚合为其他。",
+      },
+      {
+        name: "centerLabel / centerValue",
+        type: "ReactNode",
+        defaultValue: "—",
+        description: "环心默认标签与值。",
+      },
+      {
+        name: "overflowLabel",
+        type: "ReactNode",
+        defaultValue: "本地化“其他”",
+        description: "溢出分类名称。",
+      },
+    ],
+    usage: {
+      do: ["只用于少量类别的整体构成。"],
+      avoid: ["类别超过六项时改用横向柱状图。"],
+    },
+    render: ({ state }) => (
+      <DonutChart
+        aria-label="套餐构成"
+        height={240}
+        centerLabel="套餐用户"
+        data={
+          state === "empty"
+            ? []
+            : [
+                { label: "Free", value: 38 },
+                { label: "Team", value: 31 },
+                { label: "Pro", value: 18 },
+                { label: "Business", value: 9 },
+                { label: "Enterprise", value: 4 },
+              ]
+        }
+        loading={state === "loading"}
+      />
+    ),
+  },
+  RadialGauge: {
+    tier: "B",
+    sizes: ["md"],
+    states: ["default", "loading", "empty"],
+    props: [
+      ...chartCommonProps,
+      {
+        name: "value",
+        type: "number",
+        defaultValue: "required",
+        description: "当前范围值。",
+      },
+      {
+        name: "min / max",
+        type: "number",
+        defaultValue: "0 / 100",
+        description: "有效范围。",
+      },
+      {
+        name: "label",
+        type: "ReactNode",
+        defaultValue: "—",
+        description: "仪表下方说明。",
+      },
+      {
+        name: "semanticTone",
+        type: '"success" | "warning" | "danger"',
+        defaultValue: "品牌色",
+        description: "语义状态色。",
+      },
+    ],
+    usage: {
+      do: ["用于配额、SLA 和完成度。"],
+      avoid: ["不要在同一个仪表中混合多个指标。"],
+    },
+    render: ({ state }) => (
+      <RadialGauge
+        aria-label="本月配额使用"
+        height={220}
+        value={state === "empty" ? Number.NaN : 68}
+        label="本月配额"
+        loading={state === "loading"}
+      />
+    ),
+  },
   ...aiComponentDocRegistry,
 };
 
@@ -2924,6 +3243,10 @@ const generatedUsage: Record<ComponentCategory, ComponentDocSpec["usage"]> = {
   data: {
     do: ["明确搜索、筛选、选择和移动端回退。"],
     avoid: ["不要只手写客户端状态而忽略大数据路径。"],
+  },
+  charts: {
+    do: ["用图表表达趋势、比较和构成；精确值继续由 DataGrid 提供。"],
+    avoid: ["不要使用渐变、发光、3D 或无语义装饰色。"],
   },
   ai: {
     do: ["保留流式状态、工具执行和来源关系。"],

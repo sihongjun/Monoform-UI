@@ -77,6 +77,11 @@ Bare filter `Select` defaults to `width="auto"` so controls remain in a horizont
 | Empty result                                | `EmptyState`                                                                                                | Centered text only                                                  |
 | Static table                                | `Table`                                                                                                     | Grid of divs                                                        |
 | Data-rich table                             | `DataGrid`                                                                                                  | Hand-built sorting/filtering/selection                              |
+| KPI mini trend                              | `Sparkline`                                                                                                 | Full chart axes inside a metric card                                |
+| Time series and multi-series trend          | `LineChart`                                                                                                 | Decorative sparklines when axis reading matters                     |
+| Category comparison and ranking             | `BarChart`                                                                                                  | Pie or donut charts for many categories                             |
+| Small composition                           | `DonutChart`                                                                                                | Pie charts with more than six categories                            |
+| Quota, SLA and completion range             | `RadialGauge`                                                                                               | Multi-series comparisons inside one gauge                           |
 | Filters                                     | `FilterBuilder`                                                                                             | Unstructured form controls                                          |
 | Column configuration                        | `ColumnSettings`                                                                                            | Per-table bespoke menu                                              |
 | Saved table views                           | `SavedViews`                                                                                                | Local string hacks without a stable view model                      |
@@ -148,6 +153,11 @@ Compound components must remain composed rather than flattened into custom marku
 - `Tooltip`: short descriptive text only.
 - `Table`: semantic display with light structure.
 - `DataGrid`: sorting, filtering, selection, column state, and large data workflows.
+- `LineChart`: controlled quantitative series with time or category scale, visible axes and keyboard data navigation.
+- `BarChart`: discrete category comparison, grouped or stacked series and horizontal labels when needed.
+- `DonutChart`: no more than six categories; aggregate overflow into a localized “Other” slice.
+- `RadialGauge`: one range-bound value with an explicit min and max.
+- `Sparkline`: a supplementary KPI trend, never the authoritative place to read exact values.
 - `MediaGrid`: image-led collections. `grid` uses consistent cover crops; `masonry` must measure actual card heights with `ResizeObserver`, round-robin the initial set, and place appended items in the currently shortest measured column.
 - `DocumentList`: document and report metadata collections. Use `list` for scanning and `cards` when descriptive metadata needs more space.
 - `AppShell` classic: global header plus contextual sidebar.

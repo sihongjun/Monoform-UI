@@ -2,6 +2,7 @@ import * as root from "./index";
 import * as core from "./core";
 import * as ai from "./ai";
 import * as data from "./data";
+import * as charts from "./charts-entry";
 import * as effects from "./effects";
 import * as backgrounds from "./backgrounds";
 import * as catalog from "./catalog";
@@ -21,6 +22,11 @@ describe("public package surfaces", () => {
     expect(root.EvaluationSummary).toBe(ai.EvaluationSummary);
     expect(root.PeoplePicker).toBe(core.PeoplePicker);
     expect(root.DataGrid).toBe(data.DataGrid);
+    expect(charts.LineChart).toBeDefined();
+    expect(charts.BarChart).toBeDefined();
+    expect(charts.DonutChart).toBeDefined();
+    expect(charts.Sparkline).toBeDefined();
+    expect(charts.RadialGauge).toBeDefined();
     expect(root.ImageGeneration).toBe(effects.ImageGeneration);
     expect(root.ThinkingOrbStatus).toBe(effects.ThinkingOrbStatus);
     expect(root.Backdrop).toBe(backgrounds.Backdrop);
@@ -32,13 +38,15 @@ describe("public package surfaces", () => {
     expect("PeoplePicker" in core).toBe(true);
     expect("ImageGeneration" in core).toBe(false);
     expect("Backdrop" in core).toBe(false);
+    expect("LineChart" in core).toBe(false);
+    expect("LineChart" in root).toBe(false);
     expect("Button" in ai).toBe(false);
     expect("Button" in data).toBe(false);
     expect("Button" in effects).toBe(false);
   });
 
   it("publishes category and maturity metadata", () => {
-    expect(catalog.componentCategories.length).toBeGreaterThanOrEqual(9);
+    expect(catalog.componentCategories.length).toBeGreaterThanOrEqual(10);
     expect(
       catalog.componentCatalog.find((item) => item.name === "DataGrid"),
     ).toMatchObject({
@@ -67,11 +75,18 @@ describe("public package surfaces", () => {
       maturity: "beta",
       kind: "component",
     });
+    expect(
+      catalog.componentCatalog.find((item) => item.name === "LineChart"),
+    ).toMatchObject({
+      category: "charts",
+      maturity: "beta",
+      kind: "component",
+    });
   });
 
   it("keeps every catalog entry connected to a public runtime export", () => {
     const missing = catalog.componentCatalog
-      .filter((item) => !(item.name in root))
+      .filter((item) => !(item.name in (item.category === "charts" ? charts : root)))
       .map((item) => item.name);
 
     expect(missing).toEqual([]);

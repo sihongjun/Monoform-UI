@@ -1,14 +1,18 @@
-# @monoform-ui/react 0.2.0-beta.2 Release Notes
+# @monoform-ui/react 0.3.0-beta.1 Release Notes
 
-Generated from Git base `v0.2.0-beta.1`.
+Generated from Git base `v0.2.0-beta.2`.
 
-## Fixed
+## Added
 
-- Keep mobile Agent Composer segmented options on one keyboard-scrollable row so every touch target preserves the full control height.
-- Add keyboard-focusable regions for horizontally scrollable Table, documentation code and documentation contract tables.
-- Align the documentation navigation order with the rendered SaaS and effects sections.
-- Refresh visual baselines for the semantic typography and spacing changes.
-- Update release browser gates to distinguish desktop-only navigation controls from mobile layout contracts and to ignore visually hidden button labels when measuring icon alignment.
+- Add the independent `@monoform-ui/react/charts` entry with `Sparkline`, `LineChart`, `BarChart`, `DonutChart` and `RadialGauge`.
+- Add chart data contracts, responsive measurement, keyboard navigation, tooltip disclosure and hidden data tables.
+- Add chart tokens, component contracts, documentation, visual baselines and accessibility coverage.
+
+## Changed
+
+- Keep chart dependencies out of `core` and the root runtime entry.
+- Add charts to catalog, compatibility, package-size and startup-budget gates.
+- Sync chart rules to the Monoform Codex skill.
 
 ## API Diff
 

@@ -39,6 +39,10 @@ export default defineConfig({
         replacement: resolve(import.meta.dirname, "../../packages/react/src/styles.css"),
       },
       {
+        find: "@monoform-ui/react/charts.css",
+        replacement: resolve(import.meta.dirname, "../../packages/react/src/charts.css"),
+      },
+      {
         find: "@monoform-ui/react/effects.css",
         replacement: resolve(import.meta.dirname, "../../packages/react/src/effects.css"),
       },
@@ -64,6 +68,13 @@ export default defineConfig({
       {
         find: "@monoform-ui/react/data",
         replacement: resolve(import.meta.dirname, "../../packages/react/src/data.ts"),
+      },
+      {
+        find: "@monoform-ui/react/charts",
+        replacement: resolve(
+          import.meta.dirname,
+          "../../packages/react/src/charts-entry.ts",
+        ),
       },
       {
         find: "@monoform-ui/react/effects",

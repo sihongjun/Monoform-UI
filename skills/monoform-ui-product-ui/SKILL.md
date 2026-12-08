@@ -26,6 +26,7 @@ Monoform is the sole styling authority for Monoform product work.
    - [references/component-selection.md](references/component-selection.md) to map interactions to Monoform components.
    - [references/visual-language.md](references/visual-language.md) to apply the current surfaces, spacing, navigation, Card, background and motion rules.
    - [references/scales-content-alignment.md](references/scales-content-alignment.md) for spacing, typography, control sizing, AI-generated copy, repeated modules and cross-module alignment.
+   - [references/charts.md](references/charts.md) for any dashboard, metric, trend, comparison, composition or chart implementation.
    - For catalog, component-reference, or documentation-contract work, also read [references/component-documentation.md](references/component-documentation.md).
 5. Use public package exports. Do not copy component internals, duplicate their CSS, or build a parallel product design system.
 6. Preserve the library's composition contracts, visual tokens, accessibility attributes, theme provider, localization provider, and CSS entrypoints.
@@ -49,6 +50,7 @@ For Monoform repositories, prefer the repository-owned `pnpm design:check` gate 
 - Use `PageBreadcrumb` for standard page hierarchy and parent-page return. Pass it through `PageHeader` `breadcrumbs`, or place it above nested resource content. Use the lower-level `Breadcrumb` family only when a path needs custom structure.
 - Use `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `Tooltip`, `DropdownMenu`, or `ContextMenu` instead of bespoke overlays.
 - Use `Table` or `DataGrid` for tabular product data.
+- Use `Sparkline`, `LineChart`, `BarChart`, `DonutChart` or `RadialGauge` from `@monoform-ui/react/charts` for quantitative visuals. Do not add Recharts, ECharts, Chart.js or another chart visual system.
 - Use `Alert`, `Toast`, `StatusToastStack`, `Progress`, `Spinner`, `Skeleton`, or `EmptyState` for feedback states.
 - Use `Card`, `Badge`, `Tag`, `Avatar`, `StatusDot`, `DescriptionList`, and `List` before inventing visual primitives.
 - Use `PeoplePicker` when assigning people from a hierarchical organization; do not flatten the organization or reuse `TreeSelect` for person selection.
